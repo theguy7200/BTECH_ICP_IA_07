@@ -18,6 +18,7 @@ import { ConsultationModal } from '../components/ConsultationModal';
 import { RoofMapper } from '../components/RoofMapper';
 import { SavingsChart25Yr } from '../components/SavingsChart25Yr';
 import { useToast } from '../components/ToastContext';
+import { getPlatformSettings } from '../store/adminStore';
 import {
   calculateDetailedSolarPlan,
   DEFAULT_CALCULATOR_SETTINGS,
@@ -28,33 +29,40 @@ import {
 import type { PropertyCategory, SolarQuoteSummary, SurveyBooking } from '../types/solar';
 
 const CITY_OPTIONS: CalculatorCity[] = ['Mathura', 'Delhi', 'Agra', 'Lucknow', 'Other'];
-const CITY_TARIFFS: Record<CalculatorCity, number> = {
-  Mathura: 7,
-  Delhi: 8.5,
-  Agra: 7.2,
-  Lucknow: 7.5,
-  Other: 7,
-};
 
 export function SolarCalculatorPage() {
   const { showToast } = useToast();
+  const [platformSettings] = useState(() => getPlatformSettings());
 
-  // Primary inputs initialized to the sample exam scenario
+  // Primary inputs initialized to the sample exam scenario & saved Admin Settings
   const [city, setCity] = useState<CalculatorCity>('Mathura');
   const [customCity, setCustomCity] = useState('Jaipur');
   const [propertyType, setPropertyType] = useState<PropertyCategory>('residential');
   const [inputMode, setInputMode] = useState<'bill' | 'units'>('bill');
   const [monthlyBill, setMonthlyBill] = useState<number>(3000);
   const [monthlyUnitsInput, setMonthlyUnitsInput] = useState<number>(
-    Math.round(3000 / Math.max(1, DEFAULT_CALCULATOR_SETTINGS.tariff))
+    Math.round(3000 / Math.max(1, platformSettings.cityTariffs.Mathura))
   );
   const [roofAreaSqM, setRoofAreaSqM] = useState<number>(60);
   const [roofType, setRoofType] = useState<SurveyBooking['roofType']>('RCC Flat Roof');
   const [mapperKey, setMapperKey] = useState(0);
 
-  // Expandable assumptions initialized from default calculator settings
+  // Expandable assumptions initialized from saved Admin Settings
   const [assumptionsOpen, setAssumptionsOpen] = useState(false);
-  const [settings, setSettings] = useState<CalculatorSettings>(DEFAULT_CALCULATOR_SETTINGS);
+  const [settings, setSettings] = useState<CalculatorSettings>(() => ({
+    tariff: platformSettings.cityTariffs.Mathura,
+    generationPerKwPerDay: platformSettings.generationPerKwPerDay,
+    panelWatt: platformSettings.panelWatt,
+    panelFootprintSqM: platformSettings.panelFootprintSqM,
+    usableFactor: platformSettings.usableFactor,
+    costPerKw: platformSettings.costPerKw,
+    exportRate: platformSettings.exportRate,
+    residentialMaxSubsidy: platformSettings.subsidySlabs.kw3Plus,
+    subsidyKw1: platformSettings.subsidySlabs.kw1,
+    subsidyKw2: platformSettings.subsidySlabs.kw2,
+    degradationPct: platformSettings.degradationPct,
+    tariffEscalationPct: platformSettings.tariffEscalationPct,
+  }));
 
   // Consultation + Booking Modal
   const [modalOpen, setModalOpen] = useState(false);
@@ -118,7 +126,20 @@ export function SolarCalculatorPage() {
     setRoofAreaSqM(60);
     setRoofType('RCC Flat Roof');
     setMapperKey((k) => k + 1);
-    setSettings(DEFAULT_CALCULATOR_SETTINGS);
+    setSettings({
+      tariff: platformSettings.cityTariffs.Mathura,
+      generationPerKwPerDay: platformSettings.generationPerKwPerDay,
+      panelWatt: platformSettings.panelWatt,
+      panelFootprintSqM: platformSettings.panelFootprintSqM,
+      usableFactor: platformSettings.usableFactor,
+      costPerKw: platformSettings.costPerKw,
+      exportRate: platformSettings.exportRate,
+      residentialMaxSubsidy: platformSettings.subsidySlabs.kw3Plus,
+      subsidyKw1: platformSettings.subsidySlabs.kw1,
+      subsidyKw2: platformSettings.subsidySlabs.kw2,
+      degradationPct: platformSettings.degradationPct,
+      tariffEscalationPct: platformSettings.tariffEscalationPct,
+    });
     showToast({
       type: 'info',
       title: 'Reset to default calculator parameters',
@@ -306,7 +327,7 @@ export function SolarCalculatorPage() {
                     onChange={(e) => {
                       const nextCity = e.target.value as CalculatorCity;
                       setCity(nextCity);
-                      const nextTariff = CITY_TARIFFS[nextCity] ?? 7;
+                      const nextTariff = platformSettings.cityTariffs[nextCity] ?? 7;
                       setSettings((prev) => ({ ...prev, tariff: nextTariff }));
                     }}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#0B3D2E]"

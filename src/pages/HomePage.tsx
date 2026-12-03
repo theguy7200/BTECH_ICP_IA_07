@@ -21,19 +21,21 @@ import {
 import { LeadCaptureForm } from '../components/LeadCaptureForm';
 import {
   BRAND,
-  FAQ_ITEMS,
-  FEATURED_PROJECTS,
   HOW_IT_WORKS_STEPS,
   SOLAR_SERVICES,
-  TESTIMONIALS_DEMO,
   TRUST_STATS,
 } from '../data/solarData';
+import {
+  getCmsFaqs,
+  getCmsProjects,
+  getCmsTestimonials,
+} from '../store/adminStore';
 import { formatInr } from '../store/leadStore';
 
 export function HomePage() {
-  const featuredProjects = FEATURED_PROJECTS.filter((p) => p.published !== false);
-  const faqs = FAQ_ITEMS.filter((f) => f.published !== false);
-  const testimonials = TESTIMONIALS_DEMO.filter((t) => t.published !== false);
+  const featuredProjects = getCmsProjects().filter((p) => p.published !== false);
+  const faqs = getCmsFaqs().filter((f) => f.published !== false);
+  const testimonials = getCmsTestimonials().filter((t) => t.published !== false);
   const [openFaqId, setOpenFaqId] = useState<string>(faqs[0]?.id ?? '');
 
   const serviceIcons = {

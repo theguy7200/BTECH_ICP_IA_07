@@ -1,12 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Share2 } from 'lucide-react';
 import { useToast } from '../components/ToastContext';
-import { BLOG_ARTICLES } from '../data/solarData';
+import { getCmsBlogPosts } from '../store/adminStore';
 
 export function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { showToast } = useToast();
-  const allPosts = BLOG_ARTICLES;
+  const allPosts = getCmsBlogPosts();
   const article = allPosts.find((a) => a.slug === slug);
 
   if (!article) {

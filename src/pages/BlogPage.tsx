@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, Search } from 'lucide-react';
 import { SkeletonCard } from '../components/SkeletonCard';
-import { BLOG_ARTICLES } from '../data/solarData';
+import { getCmsBlogPosts } from '../store/adminStore';
 
 export function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const publishedPosts = useMemo(
-    () => BLOG_ARTICLES.filter((b) => b.published !== false),
+    () => getCmsBlogPosts().filter((b) => b.published !== false),
     []
   );
 

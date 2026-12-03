@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { DEFAULT_CALCULATOR_SETTINGS, formatInr } from '../store/leadStore';
+import { getPlatformSettings } from '../store/adminStore';
+import { formatInr } from '../store/leadStore';
 
 interface SavingsChart25YrProps {
   netCostInr: number;
@@ -20,8 +21,9 @@ export function SavingsChart25Yr({
   yearlyGenerationKwh,
 }: SavingsChart25YrProps) {
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
-  const degFactor = 1 - (DEFAULT_CALCULATOR_SETTINGS.degradationPct ?? 0.5) / 100;
-  const escFactor = 1 + (DEFAULT_CALCULATOR_SETTINGS.tariffEscalationPct ?? 3.0) / 100;
+  const cfg = getPlatformSettings();
+  const degFactor = 1 - cfg.degradationPct / 100;
+  const escFactor = 1 + cfg.tariffEscalationPct / 100;
 
   // Build 25-year projection using Admin Settings degradation & tariff escalation
   const years: YearPoint[] = [];

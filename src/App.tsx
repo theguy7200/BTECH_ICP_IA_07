@@ -1,9 +1,19 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AdminLayout } from './components/AdminLayout';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ToastProvider } from './components/ToastContext';
+import { AdminCalendarPage } from './pages/AdminCalendarPage';
+import { AdminCmsBlogPage } from './pages/AdminCmsBlogPage';
+import { AdminCmsFaqsPage } from './pages/AdminCmsFaqsPage';
+import { AdminCmsProjectsPage } from './pages/AdminCmsProjectsPage';
+import { AdminCmsTestimonialsPage } from './pages/AdminCmsTestimonialsPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AdminLeadsPage } from './pages/AdminLeadsPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminSettingsPage } from './pages/AdminSettingsPage';
+import { AdminUsersPage } from './pages/AdminUsersPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
 import { BlogPage } from './pages/BlogPage';
 import { BookingPage } from './pages/BookingPage';
@@ -33,51 +43,39 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AdminModulePlaceholder() {
-  return (
-    <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#0B3D2E]">
-        <ShieldCheck className="h-7 w-7" />
-      </div>
-      <h1 className="mt-4 text-2xl font-extrabold text-[#0F172A]">
-        Admin Portal &amp; Sales CRM Module
-      </h1>
-      <p className="mt-2 text-sm text-slate-600">
-        This repository currently contains the public website &amp; solar calculator module. The
-        Admin CRM &amp; CMS pages are maintained in the Admin Portal branch/PR.
-      </p>
-      <Link
-        to="/"
-        className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#0B3D2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#14533F]"
-      >
-        Return to Home
-      </Link>
-    </div>
-  );
-}
-
 export function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
         <ScrollToTop />
-        <PublicLayout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/solar-calculator" element={<SolarCalculatorPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="/services" element={<Navigate to="/services/residential" replace />} />
-            <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/subsidy" element={<SubsidyPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogDetailPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/book/:leadId" element={<BookingPage />} />
-            <Route path="/admin/*" element={<AdminModulePlaceholder />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </PublicLayout>
+        <Routes>
+          {/* Public Website Routes */}
+          <Route path="/" element={<PublicLayout><HomePage /></PublicLayout>} />
+          <Route path="/solar-calculator" element={<PublicLayout><SolarCalculatorPage /></PublicLayout>} />
+          <Route path="/projects" element={<PublicLayout><ProjectsPage /></PublicLayout>} />
+          <Route path="/projects/:slug" element={<PublicLayout><ProjectDetailPage /></PublicLayout>} />
+          <Route path="/services" element={<Navigate to="/services/residential" replace />} />
+          <Route path="/services/:slug" element={<PublicLayout><ServiceDetailPage /></PublicLayout>} />
+          <Route path="/subsidy" element={<PublicLayout><SubsidyPage /></PublicLayout>} />
+          <Route path="/blog" element={<PublicLayout><BlogPage /></PublicLayout>} />
+          <Route path="/blog/:slug" element={<PublicLayout><BlogDetailPage /></PublicLayout>} />
+          <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
+          <Route path="/book/:leadId" element={<PublicLayout><BookingPage /></PublicLayout>} />
+
+          {/* Admin & Sales CRM Routes */}
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminLayout><AdminDashboardPage /></AdminLayout>} />
+          <Route path="/admin/leads" element={<AdminLayout><AdminLeadsPage /></AdminLayout>} />
+          <Route path="/admin/content/projects" element={<AdminLayout><AdminCmsProjectsPage /></AdminLayout>} />
+          <Route path="/admin/content/blog" element={<AdminLayout><AdminCmsBlogPage /></AdminLayout>} />
+          <Route path="/admin/content/faqs" element={<AdminLayout><AdminCmsFaqsPage /></AdminLayout>} />
+          <Route path="/admin/content/testimonials" element={<AdminLayout><AdminCmsTestimonialsPage /></AdminLayout>} />
+          <Route path="/admin/settings" element={<AdminLayout><AdminSettingsPage /></AdminLayout>} />
+          <Route path="/admin/calendar" element={<AdminLayout><AdminCalendarPage /></AdminLayout>} />
+          <Route path="/admin/users" element={<AdminLayout><AdminUsersPage /></AdminLayout>} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </ToastProvider>
     </BrowserRouter>
   );

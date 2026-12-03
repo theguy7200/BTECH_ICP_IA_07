@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Search, Sun, Zap } from 'lucide-react';
 import { SkeletonCard } from '../components/SkeletonCard';
-import { FEATURED_PROJECTS } from '../data/solarData';
+import { getCmsProjects } from '../store/adminStore';
 import { formatInr } from '../store/leadStore';
 import type { PropertyCategory } from '../types/solar';
 
@@ -11,7 +11,7 @@ export function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const allPublishedProjects = useMemo(
-    () => FEATURED_PROJECTS.filter((p) => p.published !== false),
+    () => getCmsProjects().filter((p) => p.published !== false),
     []
   );
 

@@ -10,12 +10,12 @@ import {
   Sun,
   Wrench,
 } from 'lucide-react';
-import { FEATURED_PROJECTS } from '../data/solarData';
+import { getCmsProjects } from '../store/adminStore';
 import { formatInr } from '../store/leadStore';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const project = FEATURED_PROJECTS.find((p) => p.slug === slug);
+  const project = getCmsProjects().find((p) => p.slug === slug);
 
   if (!project) {
     return (
