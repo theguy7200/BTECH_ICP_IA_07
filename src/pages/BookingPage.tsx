@@ -90,11 +90,11 @@ export function BookingPage() {
   };
 
   return (
-    <div className="bg-slate-50/70 py-10 sm:py-16">
+    <div className="bg-gradient-to-b from-[#F7F4FF] via-[#FFF9F4] to-[#FFF9F4] py-10 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/solar-calculator"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0B3D2E]"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#77748A] hover:text-[#5336C9]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Solar Calculator
@@ -103,14 +103,14 @@ export function BookingPage() {
         <div className="mt-5 grid gap-8 lg:grid-cols-12">
           {/* Lead & Estimate Summary */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-3xl bg-[#0B3D2E] p-6 text-white shadow-xl">
-              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[#F59E0B]">
+            <div className="rounded-[28px] bg-gradient-to-br from-[#7657F6] via-[#5336C9] to-[#17152D] p-6 text-white shadow-xl">
+              <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-[#FFE0D2]">
                 Booking Ref: {leadId}
               </span>
-              <h1 className="mt-3 text-2xl font-extrabold">
+              <h1 className="mt-3 font-display text-2xl font-extrabold">
                 Free 3D Solar Site Survey
               </h1>
-              <p className="mt-1.5 text-sm text-emerald-100/85">
+              <p className="mt-1.5 text-sm text-[#EEE9FF]/85">
                 {lead
                   ? `Prepared for ${lead.name} (${lead.city})`
                   : 'Reserve your rooftop assessment with a SuryaGrid certified engineer.'}
@@ -119,23 +119,23 @@ export function BookingPage() {
               {lead && (
                 <div className="mt-5 space-y-2.5 rounded-2xl bg-white/10 p-4 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-emerald-100/75">Segment</span>
+                    <span className="text-[#EEE9FF]/75">Segment</span>
                     <span className="font-bold capitalize">{lead.propertyType}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-emerald-100/75">Monthly Bill</span>
+                    <span className="text-[#EEE9FF]/75">Monthly Bill</span>
                     <span className="font-bold">{formatInr(lead.monthlyBillInr)}</span>
                   </div>
                   {lead.quote && (
                     <>
                       <div className="flex justify-between">
-                        <span className="text-emerald-100/75">Estimated Capacity</span>
-                        <span className="font-extrabold text-[#F59E0B]">
+                        <span className="text-[#EEE9FF]/75">Estimated Capacity</span>
+                        <span className="font-extrabold text-[#BFE8FF]">
                           {lead.quote.recommendedKw} kW
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-emerald-100/75">Net Estimated Price</span>
+                        <span className="text-[#EEE9FF]/75">Net Estimated Price</span>
                         <span className="font-bold">{formatInr(lead.quote.netCostInr)}</span>
                       </div>
                     </>
@@ -143,17 +143,17 @@ export function BookingPage() {
                 </div>
               )}
 
-              <div className="mt-5 space-y-2.5 text-xs text-emerald-100/90">
+              <div className="mt-5 space-y-2.5 text-xs text-[#EEE9FF]/90">
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#32BFA0]" />
                   Shade path &amp; parapet height LiDAR mapping
                 </p>
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#32BFA0]" />
                   DISCOM sanctioned load &amp; meter box check
                 </p>
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#32BFA0]" />
                   Zero-obligation final CAD + subsidy report
                 </p>
               </div>
@@ -163,54 +163,54 @@ export function BookingPage() {
           {/* Booking Scheduler or Confirmation */}
           <div className="lg:col-span-7">
             {confirmed ? (
-              <div className="rounded-3xl border border-emerald-200 bg-white p-7 shadow-lg sm:p-9">
+              <div className="rounded-[28px] border border-[#32BFA0]/30 bg-white p-7 shadow-lg sm:p-9">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#16A34A] text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#32BFA0] to-[#7657F6] text-white">
                     <UserCheck className="h-6 w-6" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#16A34A]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#32BFA0]">
                       Survey Confirmed
                     </span>
-                    <h2 className="text-2xl font-extrabold text-[#0F172A]">
+                    <h2 className="font-display text-2xl font-extrabold text-[#17152D]">
                       Your Solar Engineer Visit Is Booked!
                     </h2>
                   </div>
                 </div>
 
-                <div className="mt-6 grid gap-4 rounded-2xl bg-slate-50 p-5 sm:grid-cols-2 text-sm">
+                <div className="mt-6 grid gap-4 rounded-2xl bg-[#F7F4FF] p-5 sm:grid-cols-2 text-sm">
                   <div>
-                    <p className="text-xs font-semibold text-slate-400">Survey Date</p>
-                    <p className="mt-0.5 font-bold text-[#0F172A] flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-[#0B3D2E]" />
+                    <p className="text-xs font-semibold text-[#77748A]">Survey Date</p>
+                    <p className="mt-0.5 font-bold text-[#17152D] flex items-center gap-1.5">
+                      <Calendar className="h-4 w-4 text-[#7657F6]" />
                       {confirmed.date}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-slate-400">Arrival Window</p>
-                    <p className="mt-0.5 font-bold text-[#0F172A] flex items-center gap-1.5">
-                      <Clock className="h-4 w-4 text-[#F59E0B]" />
+                    <p className="text-xs font-semibold text-[#77748A]">Arrival Window</p>
+                    <p className="mt-0.5 font-bold text-[#17152D] flex items-center gap-1.5">
+                      <Clock className="h-4 w-4 text-[#FF7D91]" />
                       {confirmed.timeSlot}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-slate-400">Roof Type</p>
-                    <p className="mt-0.5 font-bold text-[#0F172A] flex items-center gap-1.5">
-                      <Sun className="h-4 w-4 text-[#0B3D2E]" />
+                    <p className="text-xs font-semibold text-[#77748A]">Roof Type</p>
+                    <p className="mt-0.5 font-bold text-[#17152D] flex items-center gap-1.5">
+                      <Sun className="h-4 w-4 text-[#5336C9]" />
                       {confirmed.roofType}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-slate-400">Inspection Mode</p>
-                    <p className="mt-0.5 font-bold text-[#0F172A] flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-[#16A34A]" />
+                    <p className="text-xs font-semibold text-[#77748A]">Inspection Mode</p>
+                    <p className="mt-0.5 font-bold text-[#17152D] flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-[#32BFA0]" />
                       {confirmed.visitMode}
                     </p>
                   </div>
                 </div>
 
                 {confirmed.notes && (
-                  <p className="mt-4 rounded-xl bg-[#E0F2FE]/50 px-4 py-3 text-xs text-slate-700">
+                  <p className="mt-4 rounded-2xl bg-[#EEE9FF]/60 px-4 py-3 text-xs text-[#17152D]">
                     <span className="font-bold">Access Notes:</span> {confirmed.notes}
                   </p>
                 )}
@@ -219,13 +219,13 @@ export function BookingPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmed(undefined)}
-                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+                    className="btn-press rounded-full border border-[#7657F6]/20 px-5 py-2.5 text-sm font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
                   >
                     Reschedule Slot
                   </button>
                   <Link
                     to="/projects"
-                    className="rounded-xl bg-[#0B3D2E] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#14533F]"
+                    className="btn-press rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-5 py-2.5 text-sm font-bold text-white hover:brightness-110"
                   >
                     Explore Installed Projects
                   </Link>
@@ -234,13 +234,13 @@ export function BookingPage() {
             ) : (
               <form
                 onSubmit={handleConfirm}
-                className="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg sm:p-8 space-y-6"
+                className="rounded-[28px] border border-[#7657F6]/15 bg-white p-7 shadow-lg sm:p-8 space-y-6"
               >
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-extrabold text-[#0F172A]">
+                  <h2 className="font-display text-xl font-extrabold text-[#17152D]">
                     Select Date &amp; Roof Details
                   </h2>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#16A34A]">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#32BFA0]">
                     <ShieldCheck className="h-4 w-4" />
                     100% Free Visit
                   </span>
@@ -248,7 +248,7 @@ export function BookingPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#77748A]">
                       Preferred Date *
                     </label>
                     <input
@@ -256,11 +256,11 @@ export function BookingPage() {
                       value={date}
                       min={new Date().toISOString().split('T')[0]}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#0B3D2E]"
+                      className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#7657F6] focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#77748A]">
                       Assessment Mode
                     </label>
                     <select
@@ -268,7 +268,7 @@ export function BookingPage() {
                       onChange={(e) =>
                         setVisitMode(e.target.value as SurveyBooking['visitMode'])
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#0B3D2E]"
+                      className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#7657F6] focus:bg-white"
                     >
                       <option value="On-Site Engineer Visit">On-Site Engineer Visit</option>
                       <option value="Video + Drone Assessment">Video + Drone Assessment</option>
@@ -277,7 +277,7 @@ export function BookingPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#77748A]">
                     Preferred Arrival Window
                   </label>
                   <div className="grid gap-2 sm:grid-cols-3">
@@ -286,10 +286,10 @@ export function BookingPage() {
                         key={slot}
                         type="button"
                         onClick={() => setTimeSlot(slot)}
-                        className={`rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
+                        className={`btn-press rounded-full border px-3 py-2.5 text-xs font-bold transition-all ${
                           timeSlot === slot
-                            ? 'border-[#0B3D2E] bg-[#0B3D2E] text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            ? 'border-[#7657F6] bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white shadow-sm'
+                            : 'border-[#7657F6]/15 bg-white text-[#17152D] hover:bg-[#F7F4FF]'
                         }`}
                       >
                         {slot}
@@ -299,7 +299,7 @@ export function BookingPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#77748A]">
                     Roof Surface Type
                   </label>
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -308,10 +308,10 @@ export function BookingPage() {
                         key={rt}
                         type="button"
                         onClick={() => setRoofType(rt)}
-                        className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all ${
+                        className={`btn-press rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all ${
                           roofType === rt
-                            ? 'border-[#0B3D2E] bg-[#E0F2FE]/60 text-[#0B3D2E]'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            ? 'border-[#7657F6] bg-[#EEE9FF] text-[#5336C9]'
+                            : 'border-[#7657F6]/15 bg-white text-[#17152D] hover:bg-[#F7F4FF]'
                         }`}
                       >
                         {rt}
@@ -321,7 +321,7 @@ export function BookingPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#77748A]">
                     Terrace Access / Gate Instructions
                   </label>
                   <textarea
@@ -329,13 +329,13 @@ export function BookingPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Call upon arrival at main gate; roof key is with security..."
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2.5 text-sm outline-none focus:border-[#7657F6] focus:bg-white"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] shadow-sm transition-all hover:bg-amber-400"
+                  className="btn-press w-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg hover:brightness-110"
                 >
                   Confirm Free Site Survey Slot
                 </button>

@@ -142,16 +142,15 @@ export function ConsultationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/65 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Free Solar Consultation"
     >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B3D2E] px-6 py-4 text-white">
+      <div className="animate-fade-up relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#7657F6]/20 bg-white shadow-2xl">
+        <div className="flex items-center justify-between bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-6 py-4 text-white">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#F59E0B]" />
+            <Sparkles className="h-4 w-4 text-[#FFE0D2]" />
             <span className="text-sm font-extrabold">
               {step === 'lead'
                 ? 'Get Free Solar Consultation'
@@ -163,7 +162,7 @@ export function ConsultationModal({
           <button
             type="button"
             onClick={handleResetAndClose}
-            className="rounded-lg p-1 text-emerald-100 hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1 text-white/80 hover:bg-white/15 hover:text-white"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -171,18 +170,17 @@ export function ConsultationModal({
         </div>
 
         <div className="p-6 sm:p-7 max-h-[85vh] overflow-y-auto">
-          {/* Quote Strip */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E0F2FE]/60 px-4 py-3 text-xs">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#EEE9FF]/75 px-4 py-3 text-xs">
             <div>
-              <span className="font-bold text-[#0B3D2E]">
+              <span className="font-extrabold text-[#5336C9]">
                 {quoteSummary.actualSystemKw ?? quoteSummary.recommendedKw} kW System
               </span>
-              <span className="text-slate-600">
+              <span className="text-[#77748A]">
                 {' '}
                 • {quoteSummary.panelsCount ?? Math.ceil((quoteSummary.recommendedKw * 1000) / 540)} Panels
               </span>
             </div>
-            <div className="font-extrabold text-[#0B3D2E]">
+            <div className="font-extrabold text-[#17152D]">
               Net: {formatInr(quoteSummary.netCostInr)}
             </div>
           </div>
@@ -190,7 +188,7 @@ export function ConsultationModal({
           {step === 'lead' && (
             <form onSubmit={handleLeadSubmit} noValidate className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+                <label className="mb-1 block text-xs font-bold uppercase text-[#77748A]">
                   Full Name *
                 </label>
                 <input
@@ -198,16 +196,18 @@ export function ConsultationModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Ankur Sharma"
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
-                    errors.name ? 'border-red-400 bg-red-50/40' : 'border-slate-200 focus:border-[#0B3D2E]'
+                  className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none ${
+                    errors.name
+                      ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                      : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
                   }`}
                 />
-                {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                {errors.name && <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.name}</p>}
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+                  <label className="mb-1 block text-xs font-bold uppercase text-[#77748A]">
                     Mobile Number *
                   </label>
                   <input
@@ -215,15 +215,19 @@ export function ConsultationModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="98765 43210"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
-                      errors.phone ? 'border-red-400 bg-red-50/40' : 'border-slate-200 focus:border-[#0B3D2E]'
+                    className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none ${
+                      errors.phone
+                        ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                        : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
                     }`}
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+                  {errors.phone && (
+                    <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.phone}</p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+                  <label className="mb-1 block text-xs font-bold uppercase text-[#77748A]">
                     Email *
                   </label>
                   <input
@@ -231,17 +235,21 @@ export function ConsultationModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.in"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
-                      errors.email ? 'border-red-400 bg-red-50/40' : 'border-slate-200 focus:border-[#0B3D2E]'
+                    className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none ${
+                      errors.email
+                        ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                        : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
                     }`}
                   />
-                  {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+                  {errors.email && (
+                    <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.email}</p>
+                  )}
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+                  <label className="mb-1 block text-xs font-bold uppercase text-[#77748A]">
                     City *
                   </label>
                   <input
@@ -249,21 +257,25 @@ export function ConsultationModal({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Mathura"
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${
-                      errors.city ? 'border-red-400 bg-red-50/40' : 'border-slate-200 focus:border-[#0B3D2E]'
+                    className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none ${
+                      errors.city
+                        ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                        : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
                     }`}
                   />
-                  {errors.city && <p className="mt-1 text-xs text-red-600">{errors.city}</p>}
+                  {errors.city && (
+                    <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.city}</p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+                  <label className="mb-1 block text-xs font-bold uppercase text-[#77748A]">
                     Property Type
                   </label>
                   <select
                     value={propertyType}
                     onChange={(e) => setPropertyType(e.target.value as PropertyCategory)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2.5 text-sm outline-none focus:border-[#7657F6] focus:bg-white"
                   >
                     <option value="residential">Residential</option>
                     <option value="commercial">Commercial</option>
@@ -272,14 +284,14 @@ export function ConsultationModal({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs text-[#0B3D2E]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#16A34A]" />
+              <div className="flex items-center gap-2 rounded-2xl bg-[#32BFA0]/10 px-3.5 py-2.5 text-xs font-medium text-[#17152D]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#32BFA0]" />
                 Saved locally for demo Lead Engine tracking. Zero spam guarantee.
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-3.5 text-sm font-extrabold text-[#0F172A] hover:bg-amber-400"
+                className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg hover:brightness-110"
               >
                 Save Lead &amp; Choose Survey Slot
                 <ArrowRight className="h-4 w-4" />
@@ -289,18 +301,18 @@ export function ConsultationModal({
 
           {step === 'booking' && (
             <form onSubmit={handleBookingConfirm} className="space-y-4">
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-[#0B3D2E]">
+              <div className="rounded-2xl border border-[#32BFA0]/30 bg-[#32BFA0]/10 p-4 text-xs text-[#17152D]">
                 <p className="font-bold flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#32BFA0]" />
                   Lead Saved — Reference ID: {createdLeadId}
                 </p>
-                <p className="mt-1 text-slate-600">
+                <p className="mt-1 text-[#77748A]">
                   Pick a preferred date and time slot below for our solar engineer visit.
                 </p>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-slate-500">
+                <label className="mb-1.5 block text-xs font-bold uppercase text-[#77748A]">
                   Survey Date *
                 </label>
                 <input
@@ -308,12 +320,12 @@ export function ConsultationModal({
                   value={bookingDate}
                   min={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setBookingDate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#7657F6]"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-slate-500">
+                <label className="mb-1.5 block text-xs font-bold uppercase text-[#77748A]">
                   Available Time Slots
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -322,10 +334,10 @@ export function ConsultationModal({
                       key={slot}
                       type="button"
                       onClick={() => setTimeSlot(slot)}
-                      className={`rounded-xl border px-3 py-2 text-xs font-bold transition-all ${
+                      className={`btn-press rounded-full border px-3 py-2 text-xs font-bold transition-all ${
                         timeSlot === slot
-                          ? 'border-[#0B3D2E] bg-[#0B3D2E] text-white'
-                          : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                          ? 'border-[#7657F6] bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                          : 'border-[#7657F6]/15 text-[#17152D] hover:bg-[#F7F4FF]'
                       }`}
                     >
                       {slot}
@@ -335,7 +347,7 @@ export function ConsultationModal({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-slate-500">
+                <label className="mb-1.5 block text-xs font-bold uppercase text-[#77748A]">
                   Site Notes (Optional)
                 </label>
                 <input
@@ -343,21 +355,21 @@ export function ConsultationModal({
                   value={bookingNotes}
                   onChange={(e) => setBookingNotes(e.target.value)}
                   placeholder="e.g. Gate landmark or roof access timing"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#7657F6]"
                 />
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <button
                   type="submit"
-                  className="flex-1 rounded-xl bg-[#0B3D2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#14533F]"
+                  className="btn-press flex-1 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-5 py-3 text-sm font-bold text-white hover:brightness-110"
                 >
                   Confirm Survey Slot
                 </button>
                 <Link
                   to={`/book/${createdLeadId}`}
                   onClick={onClose}
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  className="btn-press inline-flex items-center justify-center rounded-full border border-[#7657F6]/20 px-4 py-3 text-xs font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
                 >
                   Full Booking Page
                 </Link>
@@ -367,35 +379,35 @@ export function ConsultationModal({
 
           {step === 'confirmed' && (
             <div className="text-center space-y-4 py-2">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#16A34A] text-white shadow-md">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#32BFA0] to-[#7657F6] text-white shadow-md">
                 <UserCheck className="h-7 w-7" />
               </div>
               <div>
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-[#16A34A]">
+                <span className="rounded-full bg-[#32BFA0]/15 px-3 py-1 text-xs font-bold text-[#32BFA0]">
                   Booking Ref: {createdLeadId}
                 </span>
-                <h3 className="mt-2.5 text-xl font-extrabold text-[#0F172A]">
+                <h3 className="mt-2.5 font-display text-xl font-extrabold text-[#17152D]">
                   Site Survey Scheduled!
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Our solar engineer will visit <span className="font-semibold">{city}</span> on{' '}
-                  <span className="font-semibold">{bookingDate}</span>.
+                <p className="mt-1 text-sm text-[#77748A]">
+                  Our solar engineer will visit <span className="font-semibold text-[#17152D]">{city}</span> on{' '}
+                  <span className="font-semibold text-[#17152D]">{bookingDate}</span>.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-slate-50 p-4 text-left text-xs">
+              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#F7F4FF] p-4 text-left text-xs">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-[#0B3D2E]" />
+                  <Calendar className="h-4 w-4 text-[#7657F6]" />
                   <div>
-                    <p className="text-slate-400">Date</p>
-                    <p className="font-bold text-[#0F172A]">{bookingDate}</p>
+                    <p className="text-[#77748A]">Date</p>
+                    <p className="font-bold text-[#17152D]">{bookingDate}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#F59E0B]" />
+                  <Clock className="h-4 w-4 text-[#FF7D91]" />
                   <div>
-                    <p className="text-slate-400">Time Slot</p>
-                    <p className="font-bold text-[#0F172A]">{timeSlot}</p>
+                    <p className="text-[#77748A]">Time Slot</p>
+                    <p className="font-bold text-[#17152D]">{timeSlot}</p>
                   </div>
                 </div>
               </div>
@@ -404,7 +416,7 @@ export function ConsultationModal({
                 <Link
                   to={`/book/${createdLeadId}`}
                   onClick={onClose}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B3D2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#14533F]"
+                  className="btn-press flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-5 py-3 text-sm font-bold text-white hover:brightness-110"
                 >
                   View Confirmation Page
                   <ArrowRight className="h-4 w-4" />
@@ -412,7 +424,7 @@ export function ConsultationModal({
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="btn-press rounded-full border border-[#7657F6]/20 px-5 py-3 text-sm font-semibold text-[#17152D] hover:bg-[#F7F4FF]"
                 >
                   Done
                 </button>

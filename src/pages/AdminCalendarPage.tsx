@@ -32,7 +32,7 @@ export function AdminCalendarPage() {
   const leads = getLeads();
 
   const [slots, setSlots] = useState<CalendarSlot[]>(() => getCalendarSlots());
-  const [yearMonth, setYearMonth] = useState({ year: 2026, month: 11 }); // 0-indexed -> 11 = Dec 2026
+  const [yearMonth, setYearMonth] = useState({ year: 2026, month: 11 });
   const [repFilter, setRepFilter] = useState<string>('ALL');
 
   const [selectedSlot, setSelectedSlot] = useState<CalendarSlot | null>(null);
@@ -48,7 +48,6 @@ export function AdminCalendarPage() {
   const [formPhone, setFormPhone] = useState('');
   const [formNotes, setFormNotes] = useState('');
 
-  // Merge calendar slots with any lead bookings not yet listed in slots
   const mergedSlots = useMemo(() => {
     const existingLeadIds = new Set(slots.map((s) => s.leadId).filter(Boolean));
     const leadSlots: CalendarSlot[] = leads
@@ -67,9 +66,7 @@ export function AdminCalendarPage() {
       }));
 
     const all = [...slots, ...leadSlots];
-    return repFilter === 'ALL'
-      ? all
-      : all.filter((s) => s.salesperson === repFilter);
+    return repFilter === 'ALL' ? all : all.filter((s) => s.salesperson === repFilter);
   }, [slots, leads, repFilter]);
 
   const monthLabel = new Date(yearMonth.year, yearMonth.month, 1).toLocaleDateString('en-US', {
@@ -162,11 +159,12 @@ export function AdminCalendarPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">Site Visit Calendar</h1>
-          <p className="text-xs text-slate-500">
+          <h1 className="font-display text-2xl font-extrabold text-[#17152D]">
+            Site Visit Calendar
+          </h1>
+          <p className="text-xs text-[#77748A]">
             Manage available survey slots, booked customer visits, and engineer assignments.
           </p>
         </div>
@@ -175,7 +173,7 @@ export function AdminCalendarPage() {
           <select
             value={repFilter}
             onChange={(e) => setRepFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold outline-none"
+            className="rounded-full border border-[#7657F6]/15 bg-white px-4 py-2 text-xs font-bold outline-none"
           >
             <option value="ALL">All Engineers / Reps</option>
             {salesReps.map((r) => (
@@ -188,165 +186,162 @@ export function AdminCalendarPage() {
           <button
             type="button"
             onClick={() => openCreate()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3D2E] px-4 py-2 text-xs font-bold text-white hover:bg-[#14533F]"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110"
           >
-            <Plus className="h-4 w-4 text-[#F59E0B]" />
+            <Plus className="h-4 w-4" />
             Create Visit Slot
           </button>
         </div>
       </div>
 
-      {/* Month Controls + Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[#7657F6]/12 bg-white px-5 py-3.5">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => changeMonth(-1)}
-            className="rounded-lg border border-slate-200 p-1.5 hover:bg-slate-50"
+            className="rounded-full border border-[#7657F6]/15 p-1.5 hover:bg-[#F7F4FF]"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4 text-[#5336C9]" />
           </button>
-          <span className="text-sm font-extrabold text-[#0F172A] min-w-[140px] text-center">
+          <span className="font-display text-sm font-extrabold text-[#17152D] min-w-[140px] text-center">
             {monthLabel}
           </span>
           <button
             type="button"
             onClick={() => changeMonth(1)}
-            className="rounded-lg border border-slate-200 p-1.5 hover:bg-slate-50"
+            className="rounded-full border border-[#7657F6]/15 p-1.5 hover:bg-[#F7F4FF]"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 text-[#5336C9]" />
           </button>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1.5 text-[#0B3D2E]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+        <div className="flex items-center gap-4 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 text-[#5336C9]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7657F6]" />
             Booked Visit
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#16A34A]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+          <span className="inline-flex items-center gap-1.5 text-[#32BFA0]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#32BFA0]" />
             Available Slot
           </span>
         </div>
       </div>
 
-      {/* Monthly Grid */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-[24px] border border-[#7657F6]/12 bg-white shadow-xs">
         <div className="min-w-[640px]">
-          <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-[11px] font-bold uppercase text-slate-500">
+          <div className="grid grid-cols-7 border-b border-[#EEE9FF] bg-[#F7F4FF] text-center text-[11px] font-bold uppercase text-[#5336C9]">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-              <div key={d} className="py-2.5">
+              <div key={d} className="py-3">
                 {d}
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 divide-x divide-y divide-slate-100">
-          {calendarDays.map((day, idx) => {
-            if (!day) {
-              return <div key={`empty-${idx}`} className="min-h-[104px] bg-slate-50/40" />;
-            }
-            const dateStr = `${yearMonth.year}-${String(yearMonth.month + 1).padStart(
-              2,
-              '0'
-            )}-${String(day).padStart(2, '0')}`;
-            const daySlots = mergedSlots.filter((s) => s.date === dateStr);
+          <div className="grid grid-cols-7 divide-x divide-y divide-[#EEE9FF]">
+            {calendarDays.map((day, idx) => {
+              if (!day) {
+                return <div key={`empty-${idx}`} className="min-h-[104px] bg-[#FFF9F4]/50" />;
+              }
+              const dateStr = `${yearMonth.year}-${String(yearMonth.month + 1).padStart(
+                2,
+                '0'
+              )}-${String(day).padStart(2, '0')}`;
+              const daySlots = mergedSlots.filter((s) => s.date === dateStr);
 
-            return (
-              <div
-                key={dateStr}
-                className="min-h-[104px] p-1.5 sm:p-2 transition-colors hover:bg-slate-50/60"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">{day}</span>
-                  <button
-                    type="button"
-                    onClick={() => openCreate(dateStr)}
-                    className="rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-[#0B3D2E]"
-                    title="Add slot on this date"
-                  >
-                    <Plus className="h-3 w-3" />
-                  </button>
-                </div>
-
-                <div className="mt-1.5 space-y-1">
-                  {daySlots.map((slot) => (
+              return (
+                <div
+                  key={dateStr}
+                  className="min-h-[104px] p-1.5 sm:p-2 transition-colors hover:bg-[#F7F4FF]/45"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#17152D]">{day}</span>
                     <button
-                      key={slot.id}
                       type="button"
-                      onClick={() => setSelectedSlot(slot)}
-                      className={`w-full rounded-lg px-2 py-1 text-left text-[10px] font-bold transition-all truncate ${
-                        slot.status === 'booked'
-                          ? 'bg-[#0B3D2E] text-white hover:bg-[#14533F]'
-                          : 'bg-emerald-50 text-[#16A34A] border border-emerald-200 hover:bg-emerald-100'
-                      }`}
+                      onClick={() => openCreate(dateStr)}
+                      className="rounded-full p-0.5 text-[#77748A] hover:bg-[#EEE9FF] hover:text-[#5336C9]"
+                      title="Add slot on this date"
                     >
-                      {slot.status === 'booked'
-                        ? `● ${slot.customerName ?? 'Booked'}`
-                        : `○ Open (${slot.salesperson.split(' ')[0]})`}
+                      <Plus className="h-3.5 w-3.5" />
                     </button>
-                  ))}
+                  </div>
+
+                  <div className="mt-1.5 space-y-1">
+                    {daySlots.map((slot) => (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        onClick={() => setSelectedSlot(slot)}
+                        className={`w-full rounded-full px-2.5 py-1 text-left text-[10px] font-bold transition-all truncate ${
+                          slot.status === 'booked'
+                            ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                            : 'bg-[#32BFA0]/15 text-[#32BFA0] border border-[#32BFA0]/30 hover:bg-[#32BFA0]/25'
+                        }`}
+                      >
+                        {slot.status === 'booked'
+                          ? `● ${slot.customerName ?? 'Booked'}`
+                          : `○ Open (${slot.salesperson.split(' ')[0]})`}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Booking Details Popup */}
       {selectedSlot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[#7657F6]/20 bg-white p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between">
               <div>
                 <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                  className={`inline-block rounded-full px-3 py-0.5 text-[10px] font-bold uppercase ${
                     selectedSlot.status === 'booked'
-                      ? 'bg-amber-100 text-amber-900'
-                      : 'bg-emerald-100 text-[#16A34A]'
+                      ? 'bg-[#EEE9FF] text-[#5336C9]'
+                      : 'bg-[#32BFA0]/15 text-[#32BFA0]'
                   }`}
                 >
                   {selectedSlot.status === 'booked' ? 'Booked Site Visit' : 'Available Window'}
                 </span>
-                <h2 className="mt-1.5 text-lg font-extrabold text-[#0F172A]">
+                <h2 className="mt-1.5 font-display text-lg font-extrabold text-[#17152D]">
                   {selectedSlot.customerName ?? 'Open Engineering Slot'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSlot(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#77748A] hover:bg-[#F7F4FF]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="space-y-2.5 rounded-2xl bg-slate-50 p-4 text-xs">
-              <p className="flex items-center gap-2 font-semibold text-slate-700">
-                <CalendarIcon className="h-4 w-4 text-[#0B3D2E]" />
+            <div className="space-y-2.5 rounded-2xl bg-[#F7F4FF] p-4 text-xs">
+              <p className="flex items-center gap-2 font-semibold text-[#17152D]">
+                <CalendarIcon className="h-4 w-4 text-[#7657F6]" />
                 {selectedSlot.date}
               </p>
-              <p className="flex items-center gap-2 font-semibold text-slate-700">
-                <Clock className="h-4 w-4 text-[#F59E0B]" />
+              <p className="flex items-center gap-2 font-semibold text-[#17152D]">
+                <Clock className="h-4 w-4 text-[#FF7D91]" />
                 {selectedSlot.timeSlot}
               </p>
-              <p className="flex items-center gap-2 font-semibold text-slate-700">
-                <User className="h-4 w-4 text-[#0B3D2E]" />
+              <p className="flex items-center gap-2 font-semibold text-[#17152D]">
+                <User className="h-4 w-4 text-[#5336C9]" />
                 Assigned: {selectedSlot.salesperson}
               </p>
-              <p className="flex items-center gap-2 font-semibold text-slate-700">
-                <MapPin className="h-4 w-4 text-[#16A34A]" />
+              <p className="flex items-center gap-2 font-semibold text-[#17152D]">
+                <MapPin className="h-4 w-4 text-[#32BFA0]" />
                 City: {selectedSlot.city}
               </p>
               {selectedSlot.customerPhone && (
-                <p className="flex items-center gap-2 font-semibold text-slate-700">
-                  <Phone className="h-4 w-4 text-slate-500" />
+                <p className="flex items-center gap-2 font-semibold text-[#17152D]">
+                  <Phone className="h-4 w-4 text-[#77748A]" />
                   {selectedSlot.customerPhone}
                 </p>
               )}
               {selectedSlot.notes && (
-                <p className="border-t border-slate-200 pt-2 text-slate-600">
+                <p className="border-t border-[#EEE9FF] pt-2 text-[#77748A]">
                   {selectedSlot.notes}
                 </p>
               )}
@@ -356,7 +351,7 @@ export function AdminCalendarPage() {
               {selectedSlot.leadId && (
                 <Link
                   to={`/book/${selectedSlot.leadId}`}
-                  className="rounded-xl bg-[#0B3D2E] px-4 py-2 text-xs font-bold text-white hover:bg-[#14533F]"
+                  className="btn-press rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2 text-xs font-bold text-white"
                 >
                   Open Booking Page
                 </Link>
@@ -368,7 +363,7 @@ export function AdminCalendarPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(selectedSlot)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      className="btn-press inline-flex items-center gap-1 rounded-full border border-[#7657F6]/20 px-3.5 py-2 text-xs font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       Edit
@@ -376,7 +371,7 @@ export function AdminCalendarPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteSlot(selectedSlot.id)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-100"
+                      className="btn-press inline-flex items-center gap-1 rounded-full bg-[#FFE0D2] px-3.5 py-2 text-xs font-bold text-[#FF7D91] hover:bg-[#FF7D91] hover:text-white"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -389,18 +384,17 @@ export function AdminCalendarPage() {
         </div>
       )}
 
-      {/* Create / Edit Slot Modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[#7657F6]/20 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-[#0F172A]">
+              <h2 className="font-display text-lg font-extrabold text-[#17152D]">
                 {editingSlotId ? 'Edit Visit Slot' : 'Create Site Visit Slot'}
               </h2>
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#77748A] hover:bg-[#F7F4FF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -409,20 +403,20 @@ export function AdminCalendarPage() {
             <form onSubmit={handleSaveSlot} className="mt-4 space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Date</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">Date</label>
                   <input
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2 font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Time Slot</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">Time Slot</label>
                   <select
                     value={formTime}
                     onChange={(e) => setFormTime(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 bg-white px-2.5 py-2"
                   >
                     {TIME_WINDOWS.map((t) => (
                       <option key={t} value={t}>
@@ -435,11 +429,11 @@ export function AdminCalendarPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Assign Rep</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">Assign Rep</label>
                   <select
                     value={formRep}
                     onChange={(e) => setFormRep(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 bg-white px-2.5 py-2"
                   >
                     {salesReps.map((r) => (
                       <option key={r.id} value={r.name}>
@@ -449,22 +443,22 @@ export function AdminCalendarPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">City</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">City</label>
                   <input
                     type="text"
                     value={formCity}
                     onChange={(e) => setFormCity(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-slate-600">Slot Status</label>
+                <label className="mb-1 block font-bold text-[#77748A]">Slot Status</label>
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value as 'available' | 'booked')}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 bg-white px-3 py-2 font-bold"
                 >
                   <option value="available">Available Window</option>
                   <option value="booked">Booked Customer Visit</option>
@@ -478,32 +472,32 @@ export function AdminCalendarPage() {
                     placeholder="Customer Name"
                     value={formCustomer}
                     onChange={(e) => setFormCustomer(e.target.value)}
-                    className="rounded-xl border border-slate-200 px-3 py-2"
+                    className="rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                   />
                   <input
                     type="tel"
                     placeholder="Customer Phone"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    className="rounded-xl border border-slate-200 px-3 py-2"
+                    className="rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                   />
                 </div>
               )}
 
               <div>
-                <label className="mb-1 block font-bold text-slate-600">Notes</label>
+                <label className="mb-1 block font-bold text-[#77748A]">Notes</label>
                 <input
                   type="text"
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="Optional roof or territory notes"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B3D2E] py-3 font-bold text-white hover:bg-[#14533F]"
+                className="btn-press w-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] py-3 font-bold text-white hover:brightness-110"
               >
                 Save Calendar Slot
               </button>

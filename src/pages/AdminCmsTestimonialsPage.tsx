@@ -130,31 +130,31 @@ export function AdminCmsTestimonialsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="font-display text-2xl font-extrabold text-[#17152D]">
             CMS • Demo Testimonials
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#77748A]">
             All stories remain clearly labelled as illustrative demo content on the public site.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3D2E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#14533F]"
+          className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
         >
-          <Plus className="h-4 w-4 text-[#F59E0B]" />
+          <Plus className="h-4 w-4" />
           Add Testimonial
         </button>
       </div>
 
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77748A]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search testimonials..."
-          className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs outline-none"
+          className="w-full rounded-full border border-[#7657F6]/15 bg-white pl-9 pr-3 py-2 text-xs outline-none focus:border-[#7657F6]"
         />
       </div>
 
@@ -162,35 +162,35 @@ export function AdminCmsTestimonialsPage() {
         {filtered.map((t) => (
           <div
             key={t.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+            className="bubbly-card flex flex-col justify-between bg-white p-5"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-[#E0F2FE] px-2.5 py-0.5 text-[10px] font-bold text-[#0B3D2E]">
+                <span className="rounded-full bg-[#EEE9FF] px-2.5 py-0.5 text-[10px] font-bold text-[#5336C9]">
                   {t.demoLabel}
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                     t.published !== false
-                      ? 'bg-emerald-100 text-[#16A34A]'
-                      : 'bg-slate-200 text-slate-600'
+                      ? 'bg-[#32BFA0]/15 text-[#32BFA0]'
+                      : 'bg-[#F7F4FF] text-[#77748A]'
                   }`}
                 >
                   {t.published !== false ? 'Published' : 'Hidden'}
                 </span>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-700">“{t.quote}”</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#17152D]/85">“{t.quote}”</p>
             </div>
 
-            <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+            <div className="mt-4 space-y-3 border-t border-[#EEE9FF] pt-3">
               <div className="flex items-center justify-between text-xs">
                 <div>
-                  <p className="font-bold text-[#0F172A]">{t.name}</p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="font-extrabold text-[#17152D]">{t.name}</p>
+                  <p className="text-[11px] text-[#77748A]">
                     {t.systemSize} • {t.location}
                   </p>
                 </div>
-                <span className="font-bold text-[#16A34A]">
+                <span className="font-extrabold text-[#32BFA0]">
                   {formatInr(t.monthlyBillBefore)} → {formatInr(t.monthlyBillAfter)}
                 </span>
               </div>
@@ -199,7 +199,7 @@ export function AdminCmsTestimonialsPage() {
                 <button
                   type="button"
                   onClick={() => togglePublish(t.id)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-[#0B3D2E]"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#77748A] hover:text-[#5336C9]"
                 >
                   {t.published !== false ? (
                     <>
@@ -215,14 +215,14 @@ export function AdminCmsTestimonialsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(t)}
-                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                    className="rounded-full p-1.5 text-[#77748A] hover:bg-[#F7F4FF] hover:text-[#5336C9]"
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(t.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded-full p-1.5 text-[#77748A] hover:bg-[#FFE0D2] hover:text-[#FF7D91]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -234,16 +234,16 @@ export function AdminCmsTestimonialsPage() {
       </div>
 
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[#7657F6]/20 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-[#0F172A]">
+              <h2 className="font-display text-lg font-extrabold text-[#17152D]">
                 {editingId ? 'Edit Demo Testimonial' : 'Add Demo Testimonial'}
               </h2>
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#77748A] hover:bg-[#F7F4FF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -254,7 +254,7 @@ export function AdminCmsTestimonialsPage() {
                 placeholder="Customer Name *"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
               />
               <div className="grid grid-cols-2 gap-2.5">
                 <input
@@ -262,12 +262,12 @@ export function AdminCmsTestimonialsPage() {
                   placeholder="Location"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="rounded-xl border border-slate-200 px-3 py-2"
+                  className="rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
                 />
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PropertyCategory)}
-                  className="rounded-xl border border-slate-200 bg-white px-2.5 py-2"
+                  className="rounded-2xl border border-[#7657F6]/15 bg-white px-2.5 py-2"
                 >
                   <option value="residential">Residential</option>
                   <option value="commercial">Commercial</option>
@@ -279,7 +279,7 @@ export function AdminCmsTestimonialsPage() {
                 placeholder="System Size (e.g. 5 kW Elevated)"
                 value={systemSize}
                 onChange={(e) => setSystemSize(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
               />
               <div className="grid grid-cols-2 gap-2.5">
                 <input
@@ -287,14 +287,14 @@ export function AdminCmsTestimonialsPage() {
                   placeholder="Bill Before (₹)"
                   value={billBefore}
                   onChange={(e) => setBillBefore(e.target.value)}
-                  className="rounded-xl border border-slate-200 px-3 py-2"
+                  className="rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
                 />
                 <input
                   type="number"
                   placeholder="Bill After (₹)"
                   value={billAfter}
                   onChange={(e) => setBillAfter(e.target.value)}
-                  className="rounded-xl border border-slate-200 px-3 py-2"
+                  className="rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
                 />
               </div>
               <textarea
@@ -302,21 +302,21 @@ export function AdminCmsTestimonialsPage() {
                 placeholder="Customer quote *"
                 value={quote}
                 onChange={(e) => setQuote(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2"
               />
-              <label className="flex items-center gap-2 font-bold text-slate-700">
+              <label className="flex items-center gap-2 font-bold text-[#17152D]">
                 <input
                   type="checkbox"
                   checked={published}
                   onChange={(e) => setPublished(e.target.checked)}
-                  className="h-4 w-4 accent-[#0B3D2E]"
+                  className="h-4 w-4 accent-[#7657F6]"
                 />
                 Published
               </label>
-              {error && <p className="font-semibold text-red-600">{error}</p>}
+              {error && <p className="font-semibold text-[#FF7D91]">{error}</p>}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B3D2E] py-3 font-bold text-white hover:bg-[#14533F]"
+                className="btn-press w-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] py-3 font-bold text-white hover:brightness-110"
               >
                 Save Testimonial
               </button>

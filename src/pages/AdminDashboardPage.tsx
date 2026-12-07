@@ -19,7 +19,6 @@ export function AdminDashboardPage() {
   const [leads] = useState<SolarLead[]>(() => getLeads());
   const [dateRange, setDateRange] = useState<'all' | '30d' | '7d'>('all');
 
-  // Hover tooltip states for interactive charts
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
   const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
@@ -76,7 +75,6 @@ export function AdminDashboardPage() {
     };
   }, [filteredLeads, leads]);
 
-  // Leads over time (last 7 days sample + live counts merged)
   const leadsOverTime = useMemo(() => {
     const days = ['Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 01', 'Dec 02', 'Dec 03'];
     const base = [2, 3, 2, 4, 3, 4, 0];
@@ -85,7 +83,6 @@ export function AdminDashboardPage() {
     return days.map((label, idx) => ({ label, count: base[idx] }));
   }, [filteredLeads]);
 
-  // Leads by city
   const cityBreakdown = useMemo(() => {
     const map = new Map<string, { count: number; value: number }>();
     filteredLeads.forEach((l) => {
@@ -99,7 +96,6 @@ export function AdminDashboardPage() {
       .sort((a, b) => b.count - a.count);
   }, [filteredLeads]);
 
-  // Monthly conversion & pipeline trend (demo 6-month trend)
   const monthlyTrends = [
     { month: 'Jul', leads: 18, won: 5, pipelineLakhs: 28 },
     { month: 'Aug', leads: 22, won: 7, pipelineLakhs: 36 },
@@ -114,7 +110,6 @@ export function AdminDashboardPage() {
     },
   ];
 
-  // Capacity distribution
   const capacityBuckets = useMemo(() => {
     let small = 0;
     let medium = 0;
@@ -126,13 +121,12 @@ export function AdminDashboardPage() {
       else large += 1;
     });
     return [
-      { label: 'Residential (1–5 kW)', count: small, color: 'bg-[#0B3D2E]' },
-      { label: 'Mid-Size (6–25 kW)', count: medium, color: 'bg-[#F59E0B]' },
-      { label: 'C&I Plants (25+ kW)', count: large, color: 'bg-[#16A34A]' },
+      { label: 'Residential (1–5 kW)', count: small, color: 'bg-[#7657F6]' },
+      { label: 'Mid-Size (6–25 kW)', count: medium, color: 'bg-[#FF7D91]' },
+      { label: 'C&I Plants (25+ kW)', count: large, color: 'bg-[#32BFA0]' },
     ];
   }, [filteredLeads]);
 
-  // Recent activities
   const recentActivities = useMemo(() => {
     const items: { id: string; title: string; subtitle: string; time: string }[] = [];
     filteredLeads.slice(0, 5).forEach((l) => {
@@ -180,16 +174,16 @@ export function AdminDashboardPage() {
       {/* Header + Date Filters + Export */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="font-display text-2xl font-extrabold text-[#17152D]">
             Executive Overview &amp; Sales Analytics
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#77748A]">
             Live localStorage CRM metrics combined with historical trend snapshots.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-bold">
+          <div className="inline-flex rounded-full border border-[#7657F6]/15 bg-white p-1 text-xs font-bold">
             {([
               { id: 'all', label: 'All Time' },
               { id: '30d', label: '30 Days' },
@@ -199,8 +193,10 @@ export function AdminDashboardPage() {
                 key={opt.id}
                 type="button"
                 onClick={() => setDateRange(opt.id)}
-                className={`rounded-lg px-3 py-1.5 transition-colors ${
-                  dateRange === opt.id ? 'bg-[#0B3D2E] text-white' : 'text-slate-600'
+                className={`rounded-full px-3.5 py-1.5 transition-all ${
+                  dateRange === opt.id
+                    ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                    : 'text-[#77748A] hover:text-[#17152D]'
                 }`}
               >
                 {opt.label}
@@ -211,7 +207,7 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full border border-[#7657F6]/20 bg-white px-4 py-2 text-xs font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -219,82 +215,83 @@ export function AdminDashboardPage() {
 
           <Link
             to="/admin/leads"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3D2E] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#14533F]"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110"
           >
             Open Kanban CRM
-            <ArrowRight className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* KPI Cards */}
+      {/* Gradient KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="bubbly-card bg-gradient-to-br from-[#7657F6] to-[#5336C9] p-5 text-white">
+          <div className="flex items-center justify-between text-xs font-bold text-[#EEE9FF]">
             <span>Total Leads</span>
-            <Users className="h-4 w-4 text-[#0B3D2E]" />
+            <Users className="h-4 w-4 text-[#FFE0D2]" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-[#0F172A]">{metrics.total}</p>
-          <p className="mt-1 text-xs text-[#16A34A] font-semibold">
-            {metrics.thisWeek} added this week • {metrics.newEnquiries} new enquiries
+          <p className="mt-2 font-display text-3xl font-extrabold">{metrics.total}</p>
+          <p className="mt-1 text-xs font-semibold text-[#BFE8FF]">
+            {metrics.thisWeek} this week • {metrics.newEnquiries} new
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="bubbly-card bg-gradient-to-br from-[#FF7D91] to-[#FFB454] p-5 text-[#17152D]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#17152D]/80">
             <span>Pipeline Value</span>
-            <IndianRupee className="h-4 w-4 text-[#F59E0B]" />
+            <IndianRupee className="h-4 w-4" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-[#0B3D2E]">
+          <p className="mt-2 font-display text-3xl font-extrabold">
             {formatInr(metrics.totalPipeline)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Active &amp; Won solar installations</p>
+          <p className="mt-1 text-xs font-semibold text-[#17152D]/75">
+            Active &amp; Won solar installations
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="bubbly-card bg-gradient-to-br from-[#EEE9FF] to-[#BFE8FF]/70 p-5 text-[#17152D]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#5336C9]">
             <span>Conversion Rate</span>
-            <TrendingUp className="h-4 w-4 text-[#16A34A]" />
+            <TrendingUp className="h-4 w-4 text-[#32BFA0]" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-[#16A34A]">
+          <p className="mt-2 font-display text-3xl font-extrabold text-[#32BFA0]">
             {metrics.conversionRate}%
           </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Avg. System Size: <strong className="text-[#0F172A]">{metrics.avgSystemKw} kW</strong>
+          <p className="mt-1 text-xs text-[#77748A]">
+            Avg. Size: <strong className="text-[#17152D]">{metrics.avgSystemKw} kW</strong>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="bubbly-card bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-bold text-[#77748A]">
             <span>Overdue Follow-Ups</span>
-            <AlertCircle className="h-4 w-4 text-red-500" />
+            <AlertCircle className="h-4 w-4 text-[#FF7D91]" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-red-600">
+          <p className="mt-2 font-display text-3xl font-extrabold text-[#FF7D91]">
             {metrics.overdueFollowUps}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Require immediate sales callback
-          </p>
+          <p className="mt-1 text-xs text-[#77748A]">Require immediate sales callback</p>
         </div>
       </div>
 
-      {/* Charts Row 1: Leads Over Time + Monthly Conversion & Revenue Trends */}
+      {/* Charts Row 1 */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Leads Over Time */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between">
+        <div className="rounded-[24px] border border-[#7657F6]/12 bg-white p-6 shadow-xs">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-[#0F172A]">Leads Over Time (7-Day Pulse)</h2>
-              <p className="text-xs text-slate-500">Hover any bar to inspect daily capture count</p>
+              <h2 className="font-display text-base font-extrabold text-[#17152D]">
+                Leads Over Time (7-Day Pulse)
+              </h2>
+              <p className="text-xs text-[#77748A]">Hover any bar to inspect daily capture count</p>
             </div>
             {hoveredDay !== null && (
-              <span className="rounded-lg bg-[#E0F2FE] px-2.5 py-1 text-xs font-bold text-[#0B3D2E]">
+              <span className="rounded-full bg-[#EEE9FF] px-3 py-1 text-xs font-bold text-[#5336C9]">
                 {leadsOverTime[hoveredDay].label}: {leadsOverTime[hoveredDay].count} leads
               </span>
             )}
           </div>
 
-          <div className="mt-6 flex h-44 items-end gap-3">
+          <div className="mt-6 flex h-44 items-end gap-2 sm:gap-3">
             {leadsOverTime.map((d, idx) => {
               const maxVal = Math.max(...leadsOverTime.map((x) => x.count), 1);
               const pct = Math.max(12, (d.count / maxVal) * 100);
@@ -305,38 +302,39 @@ export function AdminDashboardPage() {
                   onMouseLeave={() => setHoveredDay(null)}
                   className="flex flex-1 flex-col items-center gap-2 h-full justify-end cursor-pointer"
                 >
-                  <span className="text-[11px] font-bold text-slate-600">{d.count}</span>
+                  <span className="text-[11px] font-bold text-[#77748A]">{d.count}</span>
                   <div
-                    className={`w-full rounded-t-xl transition-all duration-200 ${
-                      hoveredDay === idx ? 'bg-[#F59E0B]' : 'bg-[#0B3D2E]'
+                    className={`w-full rounded-t-2xl transition-all duration-200 ${
+                      hoveredDay === idx
+                        ? 'bg-gradient-to-t from-[#FF7D91] to-[#FFB454]'
+                        : 'bg-gradient-to-t from-[#5336C9] to-[#7657F6]'
                     }`}
                     style={{ height: `${pct}%` }}
                   />
-                  <span className="text-[10px] font-semibold text-slate-400">{d.label}</span>
+                  <span className="text-[10px] font-semibold text-[#77748A]">{d.label}</span>
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* Monthly Conversion & Revenue Trend */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between">
+        <div className="rounded-[24px] border border-[#7657F6]/12 bg-white p-6 shadow-xs">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-[#0F172A]">
+              <h2 className="font-display text-base font-extrabold text-[#17152D]">
                 Monthly Conversion &amp; Pipeline Trend
               </h2>
-              <p className="text-xs text-slate-500">Total leads vs Won deals &amp; ₹ Lakhs pipeline</p>
+              <p className="text-xs text-[#77748A]">Total leads vs Won deals &amp; ₹ Lakhs</p>
             </div>
             {hoveredMonth !== null && (
-              <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-[#16A34A]">
+              <span className="rounded-full bg-[#32BFA0]/15 px-3 py-1 text-xs font-bold text-[#32BFA0]">
                 {monthlyTrends[hoveredMonth].month}: {monthlyTrends[hoveredMonth].won}/
                 {monthlyTrends[hoveredMonth].leads} Won (₹{monthlyTrends[hoveredMonth].pipelineLakhs}L)
               </span>
             )}
           </div>
 
-          <div className="mt-6 flex h-44 items-end gap-3">
+          <div className="mt-6 flex h-44 items-end gap-2 sm:gap-3">
             {monthlyTrends.map((m, idx) => {
               const maxLeads = Math.max(...monthlyTrends.map((x) => x.leads), 1);
               const leadPct = Math.max(15, (m.leads / maxLeads) * 100);
@@ -350,42 +348,43 @@ export function AdminDashboardPage() {
                 >
                   <div className="flex w-full items-end justify-center gap-1 h-full">
                     <div
-                      className="w-1/2 rounded-t-lg bg-[#E0F2FE] border border-[#0B3D2E]/20 transition-all"
+                      className="w-1/2 rounded-t-xl bg-[#EEE9FF]"
                       style={{ height: `${leadPct}%` }}
                     />
                     <div
-                      className={`w-1/2 rounded-t-lg transition-all ${
-                        hoveredMonth === idx ? 'bg-[#F59E0B]' : 'bg-[#16A34A]'
+                      className={`w-1/2 rounded-t-xl transition-all ${
+                        hoveredMonth === idx ? 'bg-[#FF7D91]' : 'bg-[#32BFA0]'
                       }`}
                       style={{ height: `${wonPct}%` }}
                     />
                   </div>
-                  <span className="text-[10px] font-semibold text-slate-400">{m.month}</span>
+                  <span className="text-[10px] font-semibold text-[#77748A]">{m.month}</span>
                 </div>
               );
             })}
           </div>
-          <div className="mt-3 flex items-center gap-4 text-[11px] font-semibold text-slate-500">
+          <div className="mt-3 flex items-center gap-4 text-[11px] font-semibold text-[#77748A]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#E0F2FE] border border-[#0B3D2E]/30" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#EEE9FF] border border-[#7657F6]/30" />
               Total Leads
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#16A34A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#32BFA0]" />
               Deals Won
             </span>
           </div>
         </div>
       </div>
 
-      {/* Charts Row 2: City Distribution + Pipeline Stages + Capacity Buckets + Recent Activities */}
+      {/* Charts Row 2 */}
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Leads by City */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="rounded-[24px] border border-[#7657F6]/12 bg-white p-6 shadow-xs">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0F172A]">City-Wise Lead Distribution</h2>
+            <h2 className="font-display text-base font-extrabold text-[#17152D]">
+              City-Wise Lead Distribution
+            </h2>
             {hoveredCity && (
-              <span className="text-[11px] font-bold text-[#0B3D2E]">{hoveredCity}</span>
+              <span className="text-[11px] font-bold text-[#5336C9]">{hoveredCity}</span>
             )}
           </div>
           <div className="mt-5 space-y-3.5">
@@ -401,14 +400,14 @@ export function AdminDashboardPage() {
                   className="space-y-1 cursor-pointer"
                 >
                   <div className="flex justify-between text-xs font-semibold">
-                    <span className="text-[#0F172A]">{item.city}</span>
-                    <span className="text-slate-500">
+                    <span className="text-[#17152D]">{item.city}</span>
+                    <span className="text-[#77748A]">
                       {item.count} leads ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F7F4FF]">
                     <div
-                      className="h-full rounded-full bg-[#0B3D2E] transition-all"
+                      className="h-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#FF7D91] transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -417,29 +416,29 @@ export function AdminDashboardPage() {
             })}
           </div>
 
-          {/* Capacity Distribution */}
-          <div className="mt-6 border-t border-slate-100 pt-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <div className="mt-6 border-t border-[#EEE9FF] pt-5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#77748A]">
               Solar Capacity Distribution
             </h3>
             <div className="mt-3 space-y-2">
               {capacityBuckets.map((b) => (
                 <div key={b.label} className="flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-2 font-medium text-slate-700">
+                  <span className="inline-flex items-center gap-2 font-medium text-[#17152D]">
                     <span className={`h-2.5 w-2.5 rounded-full ${b.color}`} />
                     {b.label}
                   </span>
-                  <span className="font-extrabold text-[#0F172A]">{b.count}</span>
+                  <span className="font-extrabold text-[#17152D]">{b.count}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Leads by Pipeline Stage */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <h2 className="text-base font-bold text-[#0F172A]">Pipeline Stage Funnel</h2>
-          <p className="text-xs text-slate-500">Current distribution across CRM stages</p>
+        <div className="rounded-[24px] border border-[#7657F6]/12 bg-white p-6 shadow-xs">
+          <h2 className="font-display text-base font-extrabold text-[#17152D]">
+            Pipeline Stage Funnel
+          </h2>
+          <p className="text-xs text-[#77748A]">Current distribution across CRM stages</p>
           <div className="mt-5 space-y-3">
             {CRM_STAGES.map((st) => {
               const count = filteredLeads.filter((l) => l.status === st.id).length;
@@ -447,16 +446,16 @@ export function AdminDashboardPage() {
               return (
                 <div key={st.id} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${st.badge}`}>
+                    <span className={`rounded-full px-3 py-0.5 text-[11px] font-bold ${st.badge}`}>
                       {st.label}
                     </span>
-                    <span className="font-bold text-[#0F172A]">
+                    <span className="font-bold text-[#17152D]">
                       {count} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#F7F4FF]">
                     <div
-                      className="h-full rounded-full bg-[#F59E0B]"
+                      className="h-full rounded-full bg-[#7657F6]"
                       style={{ width: `${Math.max(4, pct)}%` }}
                     />
                   </div>
@@ -466,23 +465,24 @@ export function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Recent Activities */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="rounded-[24px] border border-[#7657F6]/12 bg-white p-6 shadow-xs">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0F172A]">Recent Activity Feed</h2>
-            <Sun className="h-4 w-4 text-[#F59E0B]" />
+            <h2 className="font-display text-base font-extrabold text-[#17152D]">
+              Recent Activity Feed
+            </h2>
+            <Sun className="h-4 w-4 text-[#FF7D91]" />
           </div>
           <div className="mt-4 space-y-3">
             {recentActivities.map((act) => (
               <div
                 key={act.id}
-                className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs"
+                className="rounded-2xl border border-[#EEE9FF] bg-[#F7F4FF]/70 p-3.5 text-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#0B3D2E]">{act.title}</span>
-                  <span className="text-[10px] font-semibold text-slate-400">{act.time}</span>
+                  <span className="font-extrabold text-[#5336C9]">{act.title}</span>
+                  <span className="text-[10px] font-semibold text-[#77748A]">{act.time}</span>
                 </div>
-                <p className="mt-1 text-slate-600 line-clamp-2">{act.subtitle}</p>
+                <p className="mt-1 text-[#77748A] line-clamp-2">{act.subtitle}</p>
               </div>
             ))}
           </div>

@@ -25,7 +25,6 @@ export function SavingsChart25Yr({
   const degFactor = 1 - cfg.degradationPct / 100;
   const escFactor = 1 + cfg.tariffEscalationPct / 100;
 
-  // Build 25-year projection using Admin Settings degradation & tariff escalation
   const years: YearPoint[] = [];
   let cumulative = 0;
   for (let y = 1; y <= 25; y++) {
@@ -47,42 +46,42 @@ export function SavingsChart25Yr({
     years.find((p) => p.year === hoveredYear) ?? years[years.length - 1];
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+    <div className="rounded-[28px] border border-[#7657F6]/15 bg-white p-6 shadow-[0_20px_55px_-20px_rgba(118,87,246,0.16)] sm:p-7">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-lg font-bold text-[#0F172A]">
-            Interactive 25-Year Solar Savings Projection
+          <h3 className="font-display text-lg font-extrabold text-[#17152D]">
+            Interactive 25-Year Savings Projection
           </h3>
-          <p className="text-xs text-slate-500">
-            Accounts for 0.5%/yr module degradation &amp; 3%/yr utility tariff inflation
+          <p className="text-xs text-[#77748A]">
+            Accounts for {cfg.degradationPct}%/yr degradation &amp; {cfg.tariffEscalationPct}%/yr tariff growth
           </p>
         </div>
         {breakEvenYear && (
-          <span className="inline-flex items-center self-start rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-[#16A34A]">
+          <span className="inline-flex items-center self-start rounded-full bg-[#32BFA0]/15 px-3.5 py-1 text-xs font-extrabold text-[#32BFA0]">
             Break-even in Year {breakEvenYear}
           </span>
         )}
       </div>
 
       {/* Hover readout */}
-      <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-slate-50 p-3.5 text-xs">
+      <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-[#F7F4FF] p-3.5 text-xs">
         <div>
-          <p className="text-slate-500">Selected Year</p>
-          <p className="mt-0.5 text-sm font-extrabold text-[#0F172A]">
+          <p className="text-[#77748A]">Selected Year</p>
+          <p className="mt-0.5 text-sm font-extrabold text-[#17152D]">
             Year {activePoint.year}
           </p>
         </div>
         <div>
-          <p className="text-slate-500">Cumulative Savings</p>
-          <p className="mt-0.5 text-sm font-extrabold text-[#0B3D2E]">
+          <p className="text-[#77748A]">Cumulative Savings</p>
+          <p className="mt-0.5 text-sm font-extrabold text-[#5336C9]">
             {formatInr(activePoint.cumulativeSavings)}
           </p>
         </div>
         <div>
-          <p className="text-slate-500">Net Profit (After Cost)</p>
+          <p className="text-[#77748A]">Net Profit</p>
           <p
             className={`mt-0.5 text-sm font-extrabold ${
-              activePoint.netPosition >= 0 ? 'text-[#16A34A]' : 'text-amber-600'
+              activePoint.netPosition >= 0 ? 'text-[#32BFA0]' : 'text-[#FF7D91]'
             }`}
           >
             {activePoint.netPosition >= 0 ? '+' : ''}
@@ -94,13 +93,12 @@ export function SavingsChart25Yr({
       {/* Interactive Bar Chart */}
       <div className="mt-6">
         <div className="relative flex h-48 items-end gap-1 sm:gap-1.5">
-          {/* Investment threshold reference line */}
           {netCostInr > 0 && netCostInr < maxCumulative && (
             <div
-              className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[#F59E0B] z-10"
+              className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-[#FF7D91] z-10"
               style={{ bottom: `${(netCostInr / maxCumulative) * 100}%` }}
             >
-              <span className="absolute right-0 -top-5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+              <span className="absolute right-0 -top-5 rounded-full bg-[#FFE0D2] px-2 py-0.5 text-[10px] font-bold text-[#17152D]">
                 Net Cost ({formatInr(netCostInr)})
               </span>
             </div>
@@ -122,12 +120,12 @@ export function SavingsChart25Yr({
                 className="group relative flex h-full flex-1 items-end focus:outline-none"
               >
                 <div
-                  className={`w-full rounded-t-md transition-all duration-200 ${
+                  className={`w-full rounded-t-lg transition-all duration-200 ${
                     isHovered
-                      ? 'bg-[#F59E0B]'
+                      ? 'bg-[#FF7D91]'
                       : isPaidBack
-                        ? 'bg-[#16A34A] group-hover:bg-[#0B3D2E]'
-                        : 'bg-[#0B3D2E]/45 group-hover:bg-[#0B3D2E]'
+                        ? 'bg-gradient-to-t from-[#5336C9] to-[#7657F6]'
+                        : 'bg-[#BFE8FF] group-hover:bg-[#7657F6]/60'
                   }`}
                   style={{ height: `${heightPct}%` }}
                 />
@@ -136,8 +134,7 @@ export function SavingsChart25Yr({
           })}
         </div>
 
-        {/* X-Axis Labels */}
-        <div className="mt-2 flex justify-between text-[11px] font-semibold text-slate-400">
+        <div className="mt-2 flex justify-between text-[11px] font-semibold text-[#77748A]">
           <span>Yr 1</span>
           <span>Yr 5</span>
           <span>Yr 10</span>
@@ -147,12 +144,12 @@ export function SavingsChart25Yr({
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-slate-500">
-        Projected 25-year clean energy output:{' '}
-        <span className="font-bold text-[#0F172A]">
+      <p className="mt-4 text-xs text-[#77748A]">
+        Projected 25-year clean output:{' '}
+        <span className="font-bold text-[#17152D]">
           {Math.round(yearlyGenerationKwh * 23.5).toLocaleString('en-IN')} kWh
         </span>{' '}
-        • Hover or tap any bar to inspect year-by-year returns.
+        • Hover or tap any bar to inspect yearly returns.
       </p>
     </div>
   );

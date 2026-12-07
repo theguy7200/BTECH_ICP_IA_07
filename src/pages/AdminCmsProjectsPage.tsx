@@ -157,33 +157,34 @@ export function AdminCmsProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">CMS • Solar Projects</h1>
-          <p className="text-xs text-slate-500">
+          <h1 className="font-display text-2xl font-extrabold text-[#17152D]">
+            CMS • Solar Projects
+          </h1>
+          <p className="text-xs text-[#77748A]">
             Manage case studies displayed on the public portfolio. Changes persist in localStorage.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3D2E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#14533F]"
+          className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
         >
-          <Plus className="h-4 w-4 text-[#F59E0B]" />
+          <Plus className="h-4 w-4" />
           New Project
         </button>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[22px] border border-[#7657F6]/12 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {(['all', 'residential', 'commercial', 'industrial'] as const).map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize ${
+              className={`rounded-full px-4 py-1.5 text-xs font-bold capitalize transition-all ${
                 categoryFilter === cat
-                  ? 'bg-[#0B3D2E] text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                  : 'bg-[#F7F4FF] text-[#77748A] hover:bg-[#EEE9FF]'
               }`}
             >
               {cat}
@@ -191,49 +192,50 @@ export function AdminCmsProjectsPage() {
           ))}
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77748A]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects..."
-            className="w-full sm:w-64 rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-[#0B3D2E]"
+            className="w-full sm:w-64 rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 pl-9 pr-3 py-2 text-xs outline-none focus:border-[#7657F6]"
           />
         </div>
       </div>
 
-      {/* List */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((p) => (
           <div
             key={p.slug}
-            className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+            className="bubbly-card flex flex-col overflow-hidden bg-white"
           >
             <div className="relative h-40">
               <img src={p.image} alt={p.title} className="h-full w-full object-cover" />
               <span
-                className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                className={`absolute top-2.5 right-2.5 rounded-full px-3 py-1 text-[10px] font-bold ${
                   p.published !== false
-                    ? 'bg-[#16A34A] text-white'
-                    : 'bg-slate-800/80 text-white'
+                    ? 'bg-[#32BFA0] text-white'
+                    : 'bg-[#17152D]/85 text-white'
                 }`}
               >
                 {p.published !== false ? 'Published' : 'Draft'}
               </span>
             </div>
             <div className="flex flex-1 flex-col p-4">
-              <p className="text-[11px] font-bold uppercase text-amber-600">
+              <p className="text-[11px] font-bold uppercase text-[#7657F6]">
                 {p.category} • {p.capacityKw} kW
               </p>
-              <h3 className="mt-1 text-sm font-extrabold text-[#0F172A]">{p.title}</h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <h3 className="mt-1 font-display text-sm font-extrabold text-[#17152D]">
+                {p.title}
+              </h3>
+              <p className="mt-1 text-xs text-[#77748A]">
                 {p.city}, {p.state} • Saves {formatInr(p.monthlySavingsInr)}/mo
               </p>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-[#EEE9FF] pt-3">
                 <button
                   type="button"
                   onClick={() => togglePublish(p.slug)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-[#0B3D2E]"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#77748A] hover:text-[#5336C9]"
                 >
                   {p.published !== false ? (
                     <>
@@ -245,11 +247,11 @@ export function AdminCmsProjectsPage() {
                     </>
                   )}
                 </button>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => openEdit(p)}
-                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-[#0B3D2E]"
+                    className="rounded-full p-1.5 text-[#77748A] hover:bg-[#F7F4FF] hover:text-[#5336C9]"
                     title="Edit"
                   >
                     <Edit3 className="h-4 w-4" />
@@ -257,7 +259,7 @@ export function AdminCmsProjectsPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(p.slug)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded-full p-1.5 text-[#77748A] hover:bg-[#FFE0D2] hover:text-[#FF7D91]"
                     title="Delete"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -269,18 +271,17 @@ export function AdminCmsProjectsPage() {
         ))}
       </div>
 
-      {/* Create/Edit Modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-[28px] border border-[#7657F6]/20 bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-[#0F172A]">
+              <h2 className="font-display text-lg font-extrabold text-[#17152D]">
                 {editingSlug ? 'Edit Solar Project' : 'Create Solar Project'}
               </h2>
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#77748A] hover:bg-[#F7F4FF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -288,23 +289,23 @@ export function AdminCmsProjectsPage() {
 
             <form onSubmit={handleSave} className="mt-4 space-y-3.5 text-xs">
               <div>
-                <label className="mb-1 block font-bold text-slate-600">Title *</label>
+                <label className="mb-1 block font-bold text-[#77748A]">Title *</label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2 outline-none focus:border-[#7657F6]"
                 />
-                {errors.title && <p className="mt-1 text-red-600">{errors.title}</p>}
+                {errors.title && <p className="mt-1 text-[#FF7D91]">{errors.title}</p>}
               </div>
 
               <div className="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Category</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">Category</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as PropertyCategory)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 bg-white px-2.5 py-2"
                   >
                     <option value="residential">Residential</option>
                     <option value="commercial">Commercial</option>
@@ -312,90 +313,92 @@ export function AdminCmsProjectsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">City *</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">City *</label>
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-2.5 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-2.5 py-2"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">State</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">State</label>
                   <input
                     type="text"
                     value={stateName}
                     onChange={(e) => setStateName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-2.5 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-2.5 py-2"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Capacity (kW) *</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">Capacity (kW) *</label>
                   <input
                     type="number"
                     step="0.1"
                     value={capacityKw}
                     onChange={(e) => setCapacityKw(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-bold text-slate-600">Monthly Savings (₹)</label>
+                  <label className="mb-1 block font-bold text-[#77748A]">
+                    Monthly Savings (₹)
+                  </label>
                   <input
                     type="number"
                     value={monthlySavingsInr}
                     onChange={(e) => setMonthlySavingsInr(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                    className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-slate-600">Image URL *</label>
+                <label className="mb-1 block font-bold text-[#77748A]">Image URL *</label>
                 <input
                   type="text"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
                   placeholder="/images/hero-solar.jpg or https://..."
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                 />
                 {image && (
                   <img
                     src={image}
                     alt="Preview"
-                    className="mt-2 h-28 w-full rounded-xl border border-slate-200 object-cover"
+                    className="mt-2 h-28 w-full rounded-2xl border border-[#EEE9FF] object-cover"
                   />
                 )}
-                {errors.image && <p className="mt-1 text-red-600">{errors.image}</p>}
+                {errors.image && <p className="mt-1 text-[#FF7D91]">{errors.image}</p>}
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-slate-600">Summary *</label>
+                <label className="mb-1 block font-bold text-[#77748A]">Summary *</label>
                 <textarea
                   rows={3}
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3 py-2"
                 />
-                {errors.summary && <p className="mt-1 text-red-600">{errors.summary}</p>}
+                {errors.summary && <p className="mt-1 text-[#FF7D91]">{errors.summary}</p>}
               </div>
 
-              <label className="flex items-center gap-2 font-bold text-slate-700">
+              <label className="flex items-center gap-2 font-bold text-[#17152D]">
                 <input
                   type="checkbox"
                   checked={published}
                   onChange={(e) => setPublished(e.target.checked)}
-                  className="h-4 w-4 accent-[#0B3D2E]"
+                  className="h-4 w-4 accent-[#7657F6]"
                 />
                 Publish immediately to public website
               </label>
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B3D2E] py-3 font-bold text-white hover:bg-[#14533F]"
+                className="btn-press w-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] py-3 font-bold text-white hover:brightness-110"
               >
                 Save Project
               </button>

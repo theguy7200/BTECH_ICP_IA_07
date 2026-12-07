@@ -40,7 +40,6 @@ export function AdminLeadsPage() {
   const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
   const [dragOverStage, setDragOverStage] = useState<CrmStage | null>(null);
 
-  // Quick Add Lead modal
   const [addOpen, setAddOpen] = useState(false);
   const [newName, setNewName] = useState('');
   const [newPhone, setNewPhone] = useState('');
@@ -161,24 +160,26 @@ export function AdminLeadsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">Sales CRM &amp; Pipeline</h1>
-          <p className="text-xs text-slate-500">
+          <h1 className="font-display text-2xl font-extrabold text-[#17152D]">
+            Sales CRM &amp; Pipeline
+          </h1>
+          <p className="text-xs text-[#77748A]">
             Drag and drop leads across stages or switch to table view. Click any lead to open
             details.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* View Toggle */}
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-bold">
+          <div className="inline-flex rounded-full border border-[#7657F6]/15 bg-white p-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setView('kanban')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
-                view === 'kanban' ? 'bg-[#0B3D2E] text-white' : 'text-slate-600'
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
+                view === 'kanban'
+                  ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                  : 'text-[#77748A]'
               }`}
             >
               <Kanban className="h-3.5 w-3.5" />
@@ -187,8 +188,10 @@ export function AdminLeadsPage() {
             <button
               type="button"
               onClick={() => setView('table')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
-                view === 'table' ? 'bg-[#0B3D2E] text-white' : 'text-slate-600'
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
+                view === 'table'
+                  ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white'
+                  : 'text-[#77748A]'
               }`}
             >
               <Table2 className="h-3.5 w-3.5" />
@@ -199,7 +202,7 @@ export function AdminLeadsPage() {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F59E0B] px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-amber-400"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF7D91] to-[#FFB454] px-4 py-2 text-xs font-extrabold text-[#17152D] shadow-sm hover:brightness-105"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Lead
@@ -208,7 +211,7 @@ export function AdminLeadsPage() {
           <button
             type="button"
             onClick={handleResetDemo}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
+            className="btn-press inline-flex items-center gap-1.5 rounded-full border border-[#7657F6]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -217,22 +220,22 @@ export function AdminLeadsPage() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-[22px] border border-[#7657F6]/12 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77748A]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, phone, city, ID..."
-            className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs font-medium outline-none focus:border-[#0B3D2E]"
+            className="w-full rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 pl-9 pr-3 py-2 text-xs font-medium outline-none focus:border-[#7657F6] focus:bg-white"
           />
         </div>
 
         <select
           value={stageFilter}
           onChange={(e) => setStageFilter(e.target.value as 'ALL' | CrmStage)}
-          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-[#0B3D2E]"
+          className="rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2 text-xs font-semibold outline-none focus:border-[#7657F6]"
         >
           <option value="ALL">All Stages</option>
           {CRM_STAGES.map((st) => (
@@ -245,7 +248,7 @@ export function AdminLeadsPage() {
         <select
           value={cityFilter}
           onChange={(e) => setCityFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-[#0B3D2E]"
+          className="rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3.5 py-2 text-xs font-semibold outline-none focus:border-[#7657F6]"
         >
           <option value="ALL">All Cities</option>
           {cities.map((c) => (
@@ -259,7 +262,7 @@ export function AdminLeadsPage() {
           <select
             value={assigneeFilter}
             onChange={(e) => setAssigneeFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-[#0B3D2E]"
+            className="rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-2.5 py-2 text-xs font-semibold outline-none focus:border-[#7657F6]"
           >
             <option value="ALL">All Reps</option>
             {users.map((u) => (
@@ -272,7 +275,7 @@ export function AdminLeadsPage() {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as 'all' | '7d' | '30d')}
-            className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-[#0B3D2E]"
+            className="rounded-full border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-2.5 py-2 text-xs font-semibold outline-none focus:border-[#7657F6]"
           >
             <option value="all">Any Date</option>
             <option value="7d">Last 7d</option>
@@ -297,29 +300,27 @@ export function AdminLeadsPage() {
                 }}
                 onDragLeave={() => setDragOverStage(null)}
                 onDrop={() => handleDropOnStage(stage.id)}
-                className={`flex w-72 shrink-0 flex-col rounded-2xl border bg-slate-100/70 p-3 transition-colors ${
+                className={`flex w-74 shrink-0 flex-col rounded-[24px] border p-3 transition-colors ${
                   dragOverStage === stage.id
-                    ? 'border-[#F59E0B] bg-amber-50/60'
-                    : 'border-slate-200'
+                    ? 'border-[#7657F6] bg-[#EEE9FF]/80'
+                    : 'border-[#7657F6]/12 bg-[#F7F4FF]/70'
                 }`}
               >
-                {/* Column Header */}
-                <div className={`rounded-xl border px-3 py-2.5 ${stage.headerBg}`}>
+                <div className={`rounded-2xl border px-3.5 py-2.5 ${stage.headerBg}`}>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-[#0F172A]">{stage.label}</span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-extrabold text-[#0B3D2E]">
+                    <span className="text-xs font-extrabold text-[#17152D]">{stage.label}</span>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#5336C9]">
                       {stageLeads.length}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] font-semibold text-slate-600">
+                  <p className="mt-1 text-[11px] font-semibold text-[#77748A]">
                     {formatInr(stageValue)}
                   </p>
                 </div>
 
-                {/* Cards */}
                 <div className="mt-3 flex flex-1 flex-col gap-2.5 min-h-[200px]">
                   {stageLeads.length === 0 ? (
-                    <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-slate-300 p-4 text-center text-[11px] text-slate-400">
+                    <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-[#7657F6]/25 p-4 text-center text-[11px] text-[#77748A]">
                       Drop lead here
                     </div>
                   ) : (
@@ -335,39 +336,38 @@ export function AdminLeadsPage() {
                             setDragOverStage(null);
                           }}
                           onClick={() => setActiveLeadId(lead.id)}
-                          className="cursor-pointer rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs transition-all hover:border-[#0B3D2E]/40 hover:shadow-md"
+                          className="bubbly-card cursor-pointer bg-white p-3.5"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs font-extrabold text-[#0F172A] leading-snug">
+                            <p className="text-xs font-extrabold text-[#17152D] leading-snug">
                               {lead.name}
                             </p>
-                            <span className="shrink-0 rounded-md bg-[#E0F2FE] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0B3D2E]">
+                            <span className="shrink-0 rounded-full bg-[#EEE9FF] px-2 py-0.5 text-[10px] font-extrabold text-[#5336C9]">
                               {kw} kW
                             </span>
                           </div>
 
-                          <div className="mt-2 space-y-1 text-[11px] text-slate-500">
+                          <div className="mt-2 space-y-1 text-[11px] text-[#77748A]">
                             <p className="flex items-center gap-1.5">
-                              <MapPin className="h-3 w-3 text-[#F59E0B]" />
+                              <MapPin className="h-3 w-3 text-[#FF7D91]" />
                               {lead.city} • <span className="capitalize">{lead.propertyType}</span>
                             </p>
                             <p className="flex items-center gap-1.5">
-                              <Phone className="h-3 w-3 text-slate-400" />
+                              <Phone className="h-3 w-3 text-[#7657F6]" />
                               {lead.phone}
                             </p>
                           </div>
 
-                          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px]">
-                            <span className="font-extrabold text-[#16A34A]">
+                          <div className="mt-3 flex items-center justify-between border-t border-[#EEE9FF] pt-2.5 text-[11px]">
+                            <span className="font-extrabold text-[#32BFA0]">
                               {formatInr(value)}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-slate-500">
+                            <span className="inline-flex items-center gap-1 text-[#77748A]">
                               <User className="h-3 w-3" />
                               {(lead.assignedTo ?? 'Unassigned').split(' ')[0]}
                             </span>
                           </div>
 
-                          {/* Inline Stage Dropdown */}
                           <div
                             className="mt-2.5"
                             onClick={(e) => e.stopPropagation()}
@@ -377,7 +377,7 @@ export function AdminLeadsPage() {
                               onChange={(e) =>
                                 handleStageChange(lead.id, e.target.value as CrmStage)
                               }
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-700 outline-none focus:border-[#0B3D2E]"
+                              className="w-full rounded-full border border-[#7657F6]/15 bg-[#F7F4FF] px-3 py-1 text-[11px] font-bold text-[#5336C9] outline-none"
                             >
                               {CRM_STAGES.map((st) => (
                                 <option key={st.id} value={st.id}>
@@ -396,11 +396,10 @@ export function AdminLeadsPage() {
           })}
         </div>
       ) : (
-        /* TABLE VIEW */
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[24px] border border-[#7657F6]/12 bg-white shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+              <thead className="border-b border-[#EEE9FF] bg-[#F7F4FF] text-[11px] font-bold uppercase text-[#5336C9]">
                 <tr>
                   <th className="px-4 py-3.5">Lead</th>
                   <th className="px-4 py-3.5">City &amp; Segment</th>
@@ -410,10 +409,10 @@ export function AdminLeadsPage() {
                   <th className="px-4 py-3.5">Stage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EEE9FF]">
                 {filteredLeads.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-slate-400">
+                    <td colSpan={6} className="px-4 py-12 text-center text-[#77748A]">
                       No leads match your current filters.
                     </td>
                   </tr>
@@ -425,33 +424,33 @@ export function AdminLeadsPage() {
                       <tr
                         key={lead.id}
                         onClick={() => setActiveLeadId(lead.id)}
-                        className="cursor-pointer transition-colors hover:bg-slate-50"
+                        className="cursor-pointer transition-colors hover:bg-[#F7F4FF]/60"
                       >
                         <td className="px-4 py-3.5">
-                          <p className="font-bold text-[#0F172A]">{lead.name}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="font-bold text-[#17152D]">{lead.name}</p>
+                          <p className="text-[11px] text-[#77748A]">
                             {lead.id} • {lead.phone}
                           </p>
                         </td>
                         <td className="px-4 py-3.5">
-                          <p className="font-semibold text-slate-800">{lead.city}</p>
-                          <p className="capitalize text-[11px] text-slate-500">
+                          <p className="font-semibold text-[#17152D]">{lead.city}</p>
+                          <p className="capitalize text-[11px] text-[#77748A]">
                             {lead.propertyType}
                           </p>
                         </td>
                         <td className="px-4 py-3.5">
-                          <p className="font-extrabold text-[#0B3D2E]">{kw} kW</p>
-                          <p className="text-[11px] font-bold text-[#16A34A]">
+                          <p className="font-extrabold text-[#5336C9]">{kw} kW</p>
+                          <p className="text-[11px] font-bold text-[#32BFA0]">
                             {formatInr(value)}
                           </p>
                         </td>
-                        <td className="px-4 py-3.5 font-semibold text-slate-700">
+                        <td className="px-4 py-3.5 font-semibold text-[#17152D]">
                           {lead.assignedTo ?? 'Unassigned'}
                         </td>
-                        <td className="px-4 py-3.5 text-[11px] text-slate-600">
+                        <td className="px-4 py-3.5 text-[11px] text-[#77748A]">
                           {lead.followUpDate ? (
-                            <span className="inline-flex items-center gap-1 font-semibold">
-                              <Calendar className="h-3 w-3 text-[#F59E0B]" />
+                            <span className="inline-flex items-center gap-1 font-semibold text-[#17152D]">
+                              <Calendar className="h-3 w-3 text-[#FF7D91]" />
                               {lead.followUpDate}
                             </span>
                           ) : (
@@ -467,7 +466,7 @@ export function AdminLeadsPage() {
                             onChange={(e) =>
                               handleStageChange(lead.id, e.target.value as CrmStage)
                             }
-                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold outline-none ${
+                            className={`rounded-full px-3 py-1 text-[11px] font-bold outline-none ${
                               stageMeta?.badge ?? ''
                             }`}
                           >
@@ -488,7 +487,6 @@ export function AdminLeadsPage() {
         </div>
       )}
 
-      {/* Lead Detail Drawer */}
       <LeadDetailDrawer
         lead={activeLead}
         onClose={() => setActiveLeadId(null)}
@@ -496,16 +494,17 @@ export function AdminLeadsPage() {
         onDeleteLead={handleDeleteLead}
       />
 
-      {/* Add Lead Modal */}
       {addOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#17152D]/55 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[#7657F6]/20 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-[#0F172A]">Create New Solar Lead</h2>
+              <h2 className="font-display text-lg font-extrabold text-[#17152D]">
+                Create New Solar Lead
+              </h2>
               <button
                 type="button"
                 onClick={() => setAddOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-full p-1 text-[#77748A] hover:bg-[#F7F4FF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -516,7 +515,7 @@ export function AdminLeadsPage() {
                 placeholder="Customer Full Name *"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 outline-none focus:border-[#0B3D2E]"
+                className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 outline-none focus:border-[#7657F6]"
               />
               <div className="grid grid-cols-2 gap-3">
                 <input
@@ -524,21 +523,21 @@ export function AdminLeadsPage() {
                   placeholder="Mobile *"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 outline-none focus:border-[#7657F6]"
                 />
                 <input
                   type="email"
                   placeholder="Email *"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 outline-none focus:border-[#7657F6]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <select
                   value={newCity}
                   onChange={(e) => setNewCity(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none"
+                  className="rounded-2xl border border-[#7657F6]/15 bg-white px-3 py-2.5 outline-none"
                 >
                   <option value="Mathura">Mathura</option>
                   <option value="Delhi">Delhi</option>
@@ -549,7 +548,7 @@ export function AdminLeadsPage() {
                 <select
                   value={newType}
                   onChange={(e) => setNewType(e.target.value as PropertyCategory)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none"
+                  className="rounded-2xl border border-[#7657F6]/15 bg-white px-3 py-2.5 outline-none"
                 >
                   <option value="residential">Residential</option>
                   <option value="commercial">Commercial</option>
@@ -562,12 +561,12 @@ export function AdminLeadsPage() {
                   placeholder="Monthly Bill (₹)"
                   value={newBill}
                   onChange={(e) => setNewBill(e.target.value)}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 outline-none"
+                  className="rounded-2xl border border-[#7657F6]/15 px-3.5 py-2.5 outline-none"
                 />
                 <select
                   value={newAssignee}
                   onChange={(e) => setNewAssignee(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none"
+                  className="rounded-2xl border border-[#7657F6]/15 bg-white px-3 py-2.5 outline-none"
                 >
                   {users.map((u) => (
                     <option key={u.id} value={u.name}>
@@ -578,7 +577,7 @@ export function AdminLeadsPage() {
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0B3D2E] py-3 font-bold text-white hover:bg-[#14533F]"
+                className="btn-press w-full rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] py-3 font-bold text-white hover:brightness-110"
               >
                 Add Lead to Pipeline
               </button>

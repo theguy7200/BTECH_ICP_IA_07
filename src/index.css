@@ -2,26 +2,51 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --color-primary: #0B3D2E;
-  --color-primary-light: #14533F;
-  --color-amber: #F59E0B;
-  --color-sky: #E0F2FE;
-  --color-surface: #FFFFFF;
-  --color-ink: #0F172A;
-  --color-success: #16A34A;
+  --font-display: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-violet: #7657F6;
+  --color-purple: #5336C9;
+  --color-lavender: #EEE9FF;
+  --color-lavender-surface: #F7F4FF;
+  --color-coral: #FF7D91;
+  --color-peach: #FFE0D2;
+  --color-sky: #BFE8FF;
+  --color-navy: #17152D;
+  --color-cream: #FFF9F4;
+  --color-muted: #77748A;
+  --color-success: #32BFA0;
+  --color-warning: #FFB454;
+}
+
+:root {
+  --sg-violet: #7657F6;
+  --sg-purple: #5336C9;
+  --sg-lavender: #EEE9FF;
+  --sg-lavender-surface: #F7F4FF;
+  --sg-coral: #FF7D91;
+  --sg-peach: #FFE0D2;
+  --sg-sky: #BFE8FF;
+  --sg-navy: #17152D;
+  --sg-cream: #FFF9F4;
+  --sg-muted: #77748A;
+  --sg-success: #32BFA0;
+  --sg-warning: #FFB454;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #FFFFFF;
+    color: var(--sg-navy);
+    background-color: var(--sg-cream);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
   }
 
   body {
     overflow-x: hidden;
+    background-color: var(--sg-cream);
   }
 }
 
@@ -34,8 +59,93 @@
   }
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatDelayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientMove {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, #EEE9FF 25%, #F7F4FF 50%, #EEE9FF 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 6.5s ease-in-out infinite 0.8s;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientMove 7s ease infinite;
+}
+
+.bubbly-card {
+  border-radius: 24px;
+  border: 1px solid rgba(118, 87, 246, 0.12);
+  box-shadow: 0 14px 40px -16px rgba(23, 21, 45, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.bubbly-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px -18px rgba(118, 87, 246, 0.2);
+  border-color: rgba(118, 87, 246, 0.28);
+}
+
+.btn-press {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-fade-up,
+  .animate-gradient {
+    animation: none !important;
+  }
 }

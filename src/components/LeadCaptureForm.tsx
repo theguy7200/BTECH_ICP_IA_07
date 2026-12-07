@@ -84,24 +84,24 @@ export function LeadCaptureForm({
 
   if (submittedLeadId) {
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#16A34A] text-white shadow-md shadow-emerald-600/20">
-          <CheckCircle2 className="h-7 w-7" />
+      <div className="rounded-[28px] border border-[#32BFA0]/30 bg-gradient-to-br from-[#F7F4FF] via-white to-[#BFE8FF]/30 p-7 text-center shadow-[0_20px_50px_-18px_rgba(118,87,246,0.2)] sm:p-9">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-[#32BFA0] to-[#7657F6] text-white shadow-lg">
+          <CheckCircle2 className="h-8 w-8" />
         </div>
-        <span className="mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0B3D2E] border border-emerald-200">
+        <span className="mt-4 inline-block rounded-full bg-[#EEE9FF] px-3.5 py-1 text-xs font-extrabold text-[#5336C9]">
           Reference ID: {submittedLeadId}
         </span>
-        <h3 className="mt-3 text-xl font-bold text-[#0F172A]">
+        <h3 className="mt-3 text-xl font-extrabold text-[#17152D]">
           Thank you, {name.split(' ')[0]}! Your solar profile is ready.
         </h3>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-[#77748A]">
           Reserve your preferred date and time for a free 3D roof survey, or submit another request.
         </p>
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() => navigate(`/book/${submittedLeadId}`)}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0B3D2E] px-5 py-3 text-sm font-bold text-white transition-all hover:bg-[#14533F]"
+            className="btn-press inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
           >
             Schedule Site Survey Slot
             <ArrowRight className="h-4 w-4" />
@@ -115,7 +115,7 @@ export function LeadCaptureForm({
               setEmail('');
               setNotes('');
             }}
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="btn-press inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[#7657F6]/20 bg-white px-5 py-3.5 text-sm font-bold text-[#17152D] hover:bg-[#F7F4FF]"
           >
             Submit Another Inquiry
           </button>
@@ -128,20 +128,20 @@ export function LeadCaptureForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8"
+      className="rounded-[28px] border border-[#7657F6]/15 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(118,87,246,0.18)] sm:p-8"
     >
       <div className="mb-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-3 py-1 text-xs font-bold text-[#0B3D2E]">
-          <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEE9FF] px-3.5 py-1 text-xs font-bold text-[#5336C9]">
+          <Sparkles className="h-3.5 w-3.5 text-[#FF7D91]" />
           Zero-Obligation Assessment
         </span>
-        <h3 className="mt-3 text-xl font-bold text-[#0F172A] sm:text-2xl">{title}</h3>
-        {!compact && <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>}
+        <h3 className="mt-3 text-xl font-extrabold text-[#17152D] sm:text-2xl">{title}</h3>
+        {!compact && <p className="mt-1.5 text-sm text-[#77748A]">{subtitle}</p>}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Full Name *
           </label>
           <input
@@ -149,17 +149,17 @@ export function LeadCaptureForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Rohan Deshmukh"
-            className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+            className={`w-full rounded-2xl border px-4 py-2.5 text-sm outline-none transition-colors ${
               errors.name
-                ? 'border-red-400 bg-red-50/40'
-                : 'border-slate-200 focus:border-[#0B3D2E]'
+                ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
             }`}
           />
-          {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+          {errors.name && <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.name}</p>}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Mobile Number *
           </label>
           <input
@@ -167,17 +167,17 @@ export function LeadCaptureForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="98450 12345"
-            className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+            className={`w-full rounded-2xl border px-4 py-2.5 text-sm outline-none transition-colors ${
               errors.phone
-                ? 'border-red-400 bg-red-50/40'
-                : 'border-slate-200 focus:border-[#0B3D2E]'
+                ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
             }`}
           />
-          {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.phone}</p>}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Email Address *
           </label>
           <input
@@ -185,23 +185,23 @@ export function LeadCaptureForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.in"
-            className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+            className={`w-full rounded-2xl border px-4 py-2.5 text-sm outline-none transition-colors ${
               errors.email
-                ? 'border-red-400 bg-red-50/40'
-                : 'border-slate-200 focus:border-[#0B3D2E]'
+                ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
             }`}
           />
-          {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.email}</p>}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             City *
           </label>
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+            className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-4 py-2.5 text-sm font-semibold text-[#17152D] outline-none focus:border-[#7657F6] focus:bg-white"
           >
             {INDIAN_CITIES.map((c) => (
               <option key={c.name} value={c.name}>
@@ -212,13 +212,13 @@ export function LeadCaptureForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Property Segment
           </label>
           <select
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value as PropertyCategory)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+            className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-4 py-2.5 text-sm font-semibold text-[#17152D] outline-none focus:border-[#7657F6] focus:bg-white"
           >
             <option value="residential">Residential Home / Villa</option>
             <option value="commercial">Commercial / Office / Clinic</option>
@@ -227,7 +227,7 @@ export function LeadCaptureForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Avg. Monthly Bill (₹) *
           </label>
           <input
@@ -236,21 +236,21 @@ export function LeadCaptureForm({
             value={monthlyBill}
             onChange={(e) => setMonthlyBill(e.target.value)}
             placeholder="4500"
-            className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+            className={`w-full rounded-2xl border px-4 py-2.5 text-sm outline-none transition-colors ${
               errors.monthlyBill
-                ? 'border-red-400 bg-red-50/40'
-                : 'border-slate-200 focus:border-[#0B3D2E]'
+                ? 'border-[#FF7D91] bg-[#FFE0D2]/30'
+                : 'border-[#7657F6]/15 bg-[#F7F4FF]/40 focus:border-[#7657F6] focus:bg-white'
             }`}
           />
           {errors.monthlyBill && (
-            <p className="mt-1 text-xs text-red-600">{errors.monthlyBill}</p>
+            <p className="mt-1 text-xs font-semibold text-[#FF7D91]">{errors.monthlyBill}</p>
           )}
         </div>
       </div>
 
       {!compact && (
         <div className="mt-4">
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#77748A]">
             Roof Notes (Optional)
           </label>
           <textarea
@@ -258,17 +258,17 @@ export function LeadCaptureForm({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Need elevated pergola structure, or 3-phase meter upgrade..."
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+            className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-4 py-2.5 text-sm outline-none focus:border-[#7657F6] focus:bg-white"
           />
         </div>
       )}
 
       <button
         type="submit"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D2E] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-950/15 transition-all hover:bg-[#14533F] hover:-translate-y-0.5"
+        className="btn-press mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-10px_rgba(118,87,246,0.55)] hover:brightness-110"
       >
         Book Free Site Survey &amp; Quote
-        <ArrowRight className="h-4 w-4 text-[#F59E0B]" />
+        <ArrowRight className="h-4 w-4 text-[#FFE0D2]" />
       </button>
     </form>
   );

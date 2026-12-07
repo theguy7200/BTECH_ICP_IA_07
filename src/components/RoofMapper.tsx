@@ -64,9 +64,8 @@ export const DEMO_ADDRESSES: DemoAddressResult[] = [
   },
 ];
 
-// Create a rectangular polygon of exact target area (in m²) around center
 export function buildSampleRoofPolygon(center: LatLngPoint, areaSqM: number): LatLngPoint[] {
-  const aspect = 1.25; // width : height
+  const aspect = 1.25;
   const heightM = Math.sqrt(areaSqM / aspect);
   const widthM = areaSqM / heightM;
   const latDegPerM = 1 / 111320;
@@ -83,7 +82,6 @@ export function buildSampleRoofPolygon(center: LatLngPoint, areaSqM: number): La
   ];
 }
 
-// Spherical geodesic area in m² (Shoelace on projected equirectangular meters for small rooftops)
 export function computePolygonAreaSqM(points: LatLngPoint[]): number {
   if (points.length < 3) return 0;
   const refLat = points[0].lat;
@@ -102,7 +100,6 @@ export function computePolygonAreaSqM(points: LatLngPoint[]): number {
   return Math.round(Math.abs(sum) / 2);
 }
 
-// Point-in-polygon check for rendering visual solar panels inside any drawn polygon
 function isPointInPolygon(lat: number, lng: number, poly: LatLngPoint[]): boolean {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -117,7 +114,6 @@ function isPointInPolygon(lat: number, lng: number, poly: LatLngPoint[]): boolea
   return inside;
 }
 
-// Generate visual panel rectangles (lat/lng corners) inside the drawn roof polygon
 function computePanelRectangles(
   poly: LatLngPoint[],
   targetPanels: number,
@@ -137,7 +133,6 @@ function computePanelRectangles(
   const latDegPerM = 1 / 111320;
   const lngDegPerM = 1 / (111320 * Math.cos((midLat * Math.PI) / 180));
 
-  // Panel physical footprint ~ 2.0m x 1.13m + small aisle spacing
   const pH = 1.95 * latDegPerM;
   const pW = 1.15 * lngDegPerM;
   const gapLat = 0.28 * latDegPerM;
@@ -208,14 +203,12 @@ export function RoofMapper({
   const [mapView, setMapView] = useState<'satellite' | 'fallback'>('satellite');
   const [tileWarning, setTileWarning] = useState(false);
 
-  // Leaflet refs
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const leafletMapRef = useRef<L.Map | null>(null);
   const polygonLayerRef = useRef<L.LayerGroup | null>(null);
   const modeRef = useRef(mode);
   modeRef.current = mode;
 
-  // Fallback SVG interaction ref
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [draggingIdx, setDraggingIdx] = useState<number | null>(null);
 
@@ -228,7 +221,6 @@ export function RoofMapper({
     [points, recommendedPanels, maxPanels]
   );
 
-  // Update parent roof area whenever polygon points change (when >=3 points)
   const syncAreaFromPoints = useCallback(
     (nextPoints: LatLngPoint[]) => {
       if (nextPoints.length >= 3) {
@@ -241,7 +233,6 @@ export function RoofMapper({
     [onRoofAreaChange]
   );
 
-  // Initialize Leaflet Map
   useEffect(() => {
     if (mapView !== 'satellite' || !mapContainerRef.current) return;
     if (leafletMapRef.current) return;
@@ -294,14 +285,12 @@ export function RoofMapper({
     };
   }, [mapView, syncAreaFromPoints]);
 
-  // Pan Leaflet map when center updates
   useEffect(() => {
     if (leafletMapRef.current) {
       leafletMapRef.current.setView([mapCenter.lat, mapCenter.lng], 20, { animate: true });
     }
   }, [mapCenter]);
 
-  // Render polygon, panel overlay, and editable vertex markers on Leaflet
   useEffect(() => {
     const group = polygonLayerRef.current;
     if (!group || mapView !== 'satellite') return;
@@ -312,38 +301,36 @@ export function RoofMapper({
         L.polygon(
           points.map((p) => [p.lat, p.lng] as [number, number]),
           {
-            color: '#F59E0B',
+            color: '#FF7D91',
             weight: 2.5,
-            fillColor: '#0B3D2E',
+            fillColor: '#7657F6',
             fillOpacity: 0.35,
           }
         ).addTo(group);
 
-        // Draw solar panels inside polygon
         panelRects.forEach((rect) => {
           L.polygon(
             rect.map((p) => [p.lat, p.lng] as [number, number]),
             {
-              color: '#E0F2FE',
-              weight: 1,
-              fillColor: '#0F172A',
-              fillOpacity: 0.88,
+              color: '#BFE8FF',
+              weight: 1.2,
+              fillColor: '#17152D',
+              fillOpacity: 0.9,
             }
           ).addTo(group);
         });
       } else {
         L.polyline(
           points.map((p) => [p.lat, p.lng] as [number, number]),
-          { color: '#F59E0B', weight: 2.5, dashArray: '5,5' }
+          { color: '#FF7D91', weight: 2.5, dashArray: '5,5' }
         ).addTo(group);
       }
     }
 
-    // Vertex markers (draggable in edit mode)
     points.forEach((pt, idx) => {
       const markerIcon = L.divIcon({
         className: 'custom-roof-vertex',
-        html: `<div style="width:14px;height:14px;border-radius:9999px;background:#F59E0B;border:2px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.5);cursor:${
+        html: `<div style="width:14px;height:14px;border-radius:9999px;background:#FF7D91;border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(23,21,45,0.45);cursor:${
           mode === 'edit' ? 'grab' : 'pointer'
         };"></div>`,
         iconSize: [14, 14],
@@ -371,7 +358,6 @@ export function RoofMapper({
     });
   }, [points, panelRects, mode, mapView, syncAreaFromPoints]);
 
-  // Coordinate conversions for Fallback Aerial CAD Canvas (~36m x 26m viewport around mapCenter)
   const fallbackBounds = useMemo(() => {
     const latSpan = 30 / 111320;
     const lngSpan = 40 / (111320 * Math.cos((mapCenter.lat * Math.PI) / 180));
@@ -451,7 +437,6 @@ export function RoofMapper({
     if (match) {
       handleSelectAddress(match);
     } else if (q) {
-      // Demo search fallback for custom address
       const shiftedCenter = {
         lat: 27.4924 + (q.length % 5) * 0.002,
         lng: 77.6737 + (q.length % 7) * 0.002,
@@ -463,8 +448,8 @@ export function RoofMapper({
       setShowSuggestions(false);
       showToast({
         type: 'info',
-        title: 'Demo address pinplaced',
-        description: `Showing estimated 60 m² roof outline for "${searchText}". Draw your exact roof.`,
+        title: 'Demo address pin placed',
+        description: `Showing estimated 60 m² roof outline for "${searchText}".`,
       });
     }
   };
@@ -500,38 +485,38 @@ export function RoofMapper({
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 space-y-5">
-      {/* Header & Map Mode Switch */}
+    <div className="rounded-[28px] border border-[#7657F6]/15 bg-white p-5 shadow-[0_20px_55px_-20px_rgba(118,87,246,0.18)] sm:p-6 space-y-5">
+      {/* Header & Map View Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B3D2E]">
-            <Compass className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7657F6]">
+            <Compass className="h-3.5 w-3.5 text-[#FF7D91]" />
             Step 1 • Roof Mapper
           </span>
-          <h2 className="text-lg font-extrabold text-[#0F172A]">
+          <h2 className="font-display text-lg font-extrabold text-[#17152D]">
             Pin Your Address &amp; Map Your Roof
           </h2>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-bold">
+        <div className="inline-flex rounded-full border border-[#7657F6]/15 bg-[#F7F4FF] p-1 text-xs font-bold">
           <button
             type="button"
             onClick={() => setMapView('satellite')}
-            className={`rounded-lg px-3 py-1.5 transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 transition-all ${
               mapView === 'satellite'
-                ? 'bg-[#0B3D2E] text-white'
-                : 'text-slate-600 hover:text-[#0F172A]'
+                ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white shadow-sm'
+                : 'text-[#77748A] hover:text-[#17152D]'
             }`}
           >
-            Satellite Map
+            Satellite
           </button>
           <button
             type="button"
             onClick={() => setMapView('fallback')}
-            className={`rounded-lg px-3 py-1.5 transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 transition-all ${
               mapView === 'fallback'
-                ? 'bg-[#0B3D2E] text-white'
-                : 'text-slate-600 hover:text-[#0F172A]'
+                ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white shadow-sm'
+                : 'text-[#77748A] hover:text-[#17152D]'
             }`}
           >
             Aerial Grid
@@ -539,11 +524,11 @@ export function RoofMapper({
         </div>
       </div>
 
-      {/* Address Search */}
+      {/* Stylish Pill Address Search */}
       <form onSubmit={handleSearchSubmit} className="relative">
         <div className="flex gap-2">
           <div className="relative flex-1 min-w-0">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77748A]" />
             <input
               type="text"
               value={searchText}
@@ -552,21 +537,21 @@ export function RoofMapper({
                 setSearchText(e.target.value);
                 setShowSuggestions(true);
               }}
-              placeholder="Search address (e.g. Mathura, Delhi, Agra, Lucknow)..."
-              className="w-full rounded-xl border border-slate-200 pl-10 pr-3 py-2.5 text-sm outline-none focus:border-[#0B3D2E]"
+              placeholder="Search address (Mathura, Delhi, Agra, Lucknow)..."
+              className="w-full rounded-full border border-[#7657F6]/20 bg-[#F7F4FF]/60 pl-10 pr-4 py-2.5 text-sm outline-none transition-colors focus:border-[#7657F6] focus:bg-white"
             />
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-[#0B3D2E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#14533F]"
+            className="btn-press rounded-full bg-[#17152D] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#5336C9]"
           >
             Locate
           </button>
         </div>
 
         {showSuggestions && (
-          <div className="absolute left-0 right-0 top-full z-30 mt-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
-            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute left-0 right-0 top-full z-30 mt-2 rounded-[22px] border border-[#7657F6]/15 bg-white/95 p-2 shadow-2xl backdrop-blur-md">
+            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#77748A]">
               Demo Indian Roof Presets
             </div>
             {DEMO_ADDRESSES.map((addr) => (
@@ -574,13 +559,13 @@ export function RoofMapper({
                 key={addr.label}
                 type="button"
                 onClick={() => handleSelectAddress(addr)}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs hover:bg-[#E0F2FE]/60"
+                className="flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-xs hover:bg-[#EEE9FF]/70"
               >
-                <span className="flex items-center gap-2 font-semibold text-[#0F172A]">
-                  <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <span className="flex items-center gap-2 font-semibold text-[#17152D]">
+                  <MapPin className="h-3.5 w-3.5 text-[#FF7D91]" />
                   {addr.label}
                 </span>
-                <span className="text-[11px] font-bold text-[#0B3D2E]">
+                <span className="rounded-full bg-[#EEE9FF] px-2.5 py-0.5 text-[11px] font-bold text-[#5336C9]">
                   {addr.sampleRoofSqM} m²
                 </span>
               </button>
@@ -588,7 +573,7 @@ export function RoofMapper({
             <button
               type="button"
               onClick={() => setShowSuggestions(false)}
-              className="mt-1 w-full rounded-lg py-1 text-center text-[11px] font-semibold text-slate-400 hover:text-slate-600"
+              className="mt-1 w-full rounded-xl py-1 text-center text-[11px] font-semibold text-[#77748A] hover:text-[#17152D]"
             >
               Close suggestions
             </button>
@@ -596,16 +581,16 @@ export function RoofMapper({
         )}
       </form>
 
-      {/* Toolbar: Draw / Edit / Undo / Clear / Delete */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2">
+      {/* Bubbly Drawing Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[#7657F6]/12 bg-[#F7F4FF] p-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setMode(mode === 'draw' ? 'edit' : 'draw')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+            className={`btn-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all ${
               mode === 'draw'
-                ? 'bg-[#F59E0B] text-[#0F172A] shadow-sm'
-                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                ? 'bg-gradient-to-r from-[#FF7D91] to-[#FFB454] text-[#17152D] shadow-sm'
+                : 'border border-[#7657F6]/15 bg-white text-[#17152D] hover:bg-[#EEE9FF]/60'
             }`}
           >
             <MousePointerClick className="h-3.5 w-3.5" />
@@ -615,10 +600,10 @@ export function RoofMapper({
           <button
             type="button"
             onClick={() => setMode('edit')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+            className={`btn-press inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all ${
               mode === 'edit'
-                ? 'bg-[#0B3D2E] text-white shadow-sm'
-                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                ? 'bg-gradient-to-r from-[#7657F6] to-[#5336C9] text-white shadow-sm'
+                : 'border border-[#7657F6]/15 bg-white text-[#17152D] hover:bg-[#EEE9FF]/60'
             }`}
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -631,8 +616,7 @@ export function RoofMapper({
             type="button"
             onClick={handleUndo}
             disabled={points.length === 0}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
-            title="Undo last point"
+            className="btn-press inline-flex items-center gap-1 rounded-full border border-[#7657F6]/15 bg-white px-3 py-2 text-xs font-semibold text-[#17152D] hover:bg-[#EEE9FF]/50 disabled:opacity-40"
           >
             <Undo2 className="h-3.5 w-3.5" />
             Undo
@@ -641,8 +625,7 @@ export function RoofMapper({
             type="button"
             onClick={handleClear}
             disabled={points.length === 0}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-40"
-            title="Delete polygon"
+            className="btn-press inline-flex items-center gap-1 rounded-full border border-[#FF7D91]/30 bg-white px-3 py-2 text-xs font-semibold text-[#FF7D91] hover:bg-[#FFE0D2]/40 disabled:opacity-40"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Delete
@@ -650,8 +633,7 @@ export function RoofMapper({
           <button
             type="button"
             onClick={handleResetDemoRoof}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-[#0B3D2E] hover:bg-emerald-50"
-            title="Load 60 m² Sample Roof"
+            className="btn-press inline-flex items-center gap-1 rounded-full border border-[#7657F6]/20 bg-white px-3 py-2 text-xs font-bold text-[#5336C9] hover:bg-[#EEE9FF]/60"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             60 m² Demo
@@ -661,10 +643,10 @@ export function RoofMapper({
 
       {/* Tile fallback notice */}
       {tileWarning && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs text-amber-900">
-          <span className="flex items-center gap-1.5">
-            <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
-            Satellite tiles blocked or offline — switched to interactive Aerial CAD Grid.
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#FFB454]/40 bg-[#FFE0D2]/50 px-4 py-2.5 text-xs text-[#17152D]">
+          <span className="flex items-center gap-1.5 font-medium">
+            <AlertTriangle className="h-4 w-4 text-[#FF7D91]" />
+            Satellite tiles unavailable — switched to interactive Aerial Grid.
           </span>
           <button
             type="button"
@@ -672,19 +654,18 @@ export function RoofMapper({
               setTileWarning(false);
               setMapView('satellite');
             }}
-            className="font-bold underline"
+            className="font-bold text-[#5336C9] underline"
           >
             Retry Tiles
           </button>
         </div>
       )}
 
-      {/* Map Viewport */}
-      <div className="relative h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+      {/* Large Rounded Map Canvas with Floating Controls */}
+      <div className="relative h-[340px] w-full overflow-hidden rounded-[26px] border-2 border-[#EEE9FF] bg-[#17152D] shadow-inner">
         {mapView === 'satellite' ? (
           <div ref={mapContainerRef} className="h-full w-full z-10" />
         ) : (
-          /* Attractive Interactive Aerial Demo Map Fallback */
           <svg
             ref={svgRef}
             viewBox="0 0 400 300"
@@ -696,54 +677,50 @@ export function RoofMapper({
               mode === 'draw' ? 'cursor-crosshair' : 'cursor-default'
             }`}
           >
-            {/* Rich aerial urban plot texture */}
             <defs>
-              <pattern id="aerialGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <pattern id="bubblyAerialGrid" width="20" height="20" patternUnits="userSpaceOnUse">
                 <path
                   d="M 20 0 L 0 0 0 20"
                   fill="none"
-                  stroke="rgba(224,242,254,0.08)"
+                  stroke="rgba(238,233,255,0.1)"
                   strokeWidth="0.7"
                 />
               </pattern>
             </defs>
-            <rect width="400" height="300" fill="#132A22" />
-            <rect width="400" height="300" fill="url(#aerialGrid)" />
+            <rect width="400" height="300" fill="#17152D" />
+            <rect width="400" height="300" fill="url(#bubblyAerialGrid)" />
 
-            {/* Surrounding street & neighboring rooftops for realism */}
-            <rect x="0" y="252" width="400" height="32" fill="#1E293B" />
+            {/* Urban road & surrounding plots */}
+            <rect x="0" y="252" width="400" height="32" fill="#232046" />
             <line
               x1="0"
               y1="268"
               x2="400"
               y2="268"
-              stroke="#94A3B8"
+              stroke="#BFE8FF"
               strokeDasharray="10 8"
               strokeWidth="1.2"
-              opacity="0.4"
+              opacity="0.35"
             />
-            {/* Main concrete terrace block backdrop */}
             <rect
               x="95"
               y="60"
               width="210"
               height="165"
-              rx="4"
-              fill="#334155"
-              stroke="#475569"
+              rx="10"
+              fill="#2E2A5B"
+              stroke="#7657F6"
+              strokeOpacity="0.45"
               strokeWidth="1.5"
             />
-            {/* Parapet & water tank visual hint */}
-            <rect x="104" y="68" width="24" height="20" rx="3" fill="#475569" />
-            <circle cx="116" cy="78" r="6" fill="#64748B" />
-            {/* Neighbor buildings */}
-            <rect x="20" y="55" width="60" height="140" rx="4" fill="#1E293B" opacity="0.8" />
-            <rect x="322" y="70" width="62" height="150" rx="4" fill="#1E293B" opacity="0.8" />
-            {/* Trees */}
-            <circle cx="52" cy="224" r="14" fill="#166534" opacity="0.85" />
-            <circle cx="352" cy="40" r="16" fill="#15803D" opacity="0.8" />
+            <rect x="105" y="68" width="24" height="20" rx="4" fill="#3D3875" />
+            <circle cx="117" cy="78" r="6" fill="#77748A" />
+            <rect x="20" y="55" width="60" height="140" rx="8" fill="#232046" opacity="0.85" />
+            <rect x="322" y="70" width="62" height="150" rx="8" fill="#232046" opacity="0.85" />
+            <circle cx="52" cy="224" r="14" fill="#32BFA0" opacity="0.45" />
+            <circle cx="352" cy="40" r="16" fill="#32BFA0" opacity="0.45" />
 
-            {/* Drawn Roof Polygon */}
+            {/* Roof Polygon */}
             {points.length >= 2 && (
               <polygon
                 points={points
@@ -752,13 +729,13 @@ export function RoofMapper({
                     return `${x},${y}`;
                   })
                   .join(' ')}
-                fill="rgba(11, 61, 46, 0.55)"
-                stroke="#F59E0B"
+                fill="rgba(118, 87, 246, 0.36)"
+                stroke="#FF7D91"
                 strokeWidth="2.4"
               />
             )}
 
-            {/* Visual Solar Panel Layout inside Polygon */}
+            {/* Animated Solar Panel Overlays */}
             {panelRects.map((rect, idx) => (
               <polygon
                 key={idx}
@@ -768,13 +745,14 @@ export function RoofMapper({
                     return `${x},${y}`;
                   })
                   .join(' ')}
-                fill="#0F172A"
-                stroke="#E0F2FE"
-                strokeWidth="0.9"
+                fill="#17152D"
+                stroke="#BFE8FF"
+                strokeWidth="1"
+                className="transition-all duration-300"
               />
             ))}
 
-            {/* Draggable Vertex Handles */}
+            {/* Draggable Corners */}
             {points.map((pt, idx) => {
               const { x, y } = latLngToSvg(pt);
               return (
@@ -782,10 +760,10 @@ export function RoofMapper({
                   key={idx}
                   cx={x}
                   cy={y}
-                  r={6}
-                  fill="#F59E0B"
+                  r={6.5}
+                  fill="#FF7D91"
                   stroke="#FFFFFF"
-                  strokeWidth="2"
+                  strokeWidth="2.2"
                   className={mode === 'edit' ? 'cursor-grab' : ''}
                   onMouseDown={(e) => {
                     if (mode === 'edit') {
@@ -797,14 +775,13 @@ export function RoofMapper({
               );
             })}
 
-            {/* Compass & Scale Bar */}
             <g transform="translate(362, 24)">
-              <circle r="14" fill="rgba(15,23,42,0.75)" stroke="rgba(255,255,255,0.25)" />
+              <circle r="14" fill="rgba(23,21,45,0.85)" stroke="rgba(191,232,255,0.35)" />
               <text
                 x="0"
                 y="4"
                 textAnchor="middle"
-                fill="#F59E0B"
+                fill="#BFE8FF"
                 fontSize="10"
                 fontWeight="bold"
               >
@@ -812,55 +789,61 @@ export function RoofMapper({
               </text>
             </g>
             <g transform="translate(18, 286)">
-              <line x1="0" y1="0" x2="60" y2="0" stroke="#FFFFFF" strokeWidth="2" />
-              <text x="0" y="-5" fill="#E2E8F0" fontSize="9" fontWeight="bold">
+              <line x1="0" y1="0" x2="60" y2="0" stroke="#BFE8FF" strokeWidth="2" />
+              <text x="0" y="-5" fill="#EEE9FF" fontSize="9" fontWeight="bold">
                 ~6 m Scale
               </text>
             </g>
           </svg>
         )}
 
-        {/* Map Overlay Hint */}
-        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-xl bg-slate-950/80 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
+        {/* Floating Translucent Bottom Pill */}
+        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full border border-white/25 bg-[#17152D]/80 px-3.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
           {mode === 'draw'
-            ? `Click points to trace roof (${points.length} pts placed)`
-            : `Drag amber corners to resize • ${panelRects.length} panels previewed`}
+            ? `Click points to trace roof (${points.length} pts)`
+            : `Drag coral corners to resize • ${panelRects.length} panels previewed`}
+        </div>
+
+        {/* Floating Live Roof Area Pill */}
+        <div className="pointer-events-none absolute top-3 right-3 z-20 rounded-2xl border border-white/30 bg-white/90 px-3.5 py-2 text-right shadow-lg backdrop-blur-md">
+          <p className="text-[10px] font-bold uppercase text-[#77748A]">Mapped Roof</p>
+          <p className="text-sm font-extrabold text-[#5336C9]">{roofAreaSqM} m²</p>
         </div>
       </div>
 
-      {/* Roof Area Metrics + Roof Type */}
+      {/* Roof Stats + Roof Type */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-          <p className="text-[11px] font-bold uppercase text-slate-400">Total Roof Area</p>
-          <p className="mt-1 text-base font-extrabold text-[#0F172A]">
+        <div className="rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF] p-3.5">
+          <p className="text-[11px] font-bold uppercase text-[#77748A]">Total Roof Area</p>
+          <p className="mt-1 text-base font-extrabold text-[#17152D]">
             {roofAreaSqM} m²{' '}
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-[#77748A]">
               ({roofAreaSqFt.toLocaleString('en-IN')} sq ft)
             </span>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-          <p className="text-[11px] font-bold uppercase text-[#0B3D2E]">
+        <div className="rounded-2xl border border-[#32BFA0]/25 bg-[#32BFA0]/10 p-3.5">
+          <p className="text-[11px] font-bold uppercase text-[#17152D]">
             Usable Area ({Math.round(usableFactor * 100)}%)
           </p>
-          <p className="mt-1 text-base font-extrabold text-[#0B3D2E]">
+          <p className="mt-1 text-base font-extrabold text-[#32BFA0]">
             {usableSqM} m²{' '}
-            <span className="text-xs font-semibold text-emerald-800/75">
+            <span className="text-xs font-semibold text-[#77748A]">
               ({usableSqFt.toLocaleString('en-IN')} sq ft)
             </span>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <label className="flex items-center gap-1 text-[11px] font-bold uppercase text-slate-400">
-            <Layers className="h-3 w-3 text-[#F59E0B]" />
+        <div className="rounded-2xl border border-[#7657F6]/15 bg-white p-3">
+          <label className="flex items-center gap-1 text-[11px] font-bold uppercase text-[#77748A]">
+            <Layers className="h-3 w-3 text-[#FF7D91]" />
             Roof Type
           </label>
           <select
             value={roofType}
             onChange={(e) => onRoofTypeChange(e.target.value as SurveyBooking['roofType'])}
-            className="mt-1 w-full bg-transparent text-xs font-bold text-[#0F172A] outline-none"
+            className="mt-1 w-full bg-transparent text-xs font-bold text-[#17152D] outline-none"
           >
             {ROOF_TYPES.map((rt) => (
               <option key={rt} value={rt}>
@@ -872,10 +855,10 @@ export function RoofMapper({
       </div>
 
       {/* Distinct Estimated Measurement Notice */}
-      <p className="rounded-xl bg-[#E0F2FE]/55 px-3.5 py-2 text-[11px] font-medium text-[#0B3D2E]">
-        <span className="font-bold">Estimated Map Measurement:</span> Satellite polygon &amp;
-        panel layout are preliminary estimates. Final roof geometry &amp; shadow clearance are
-        confirmed during the physical site survey.
+      <p className="rounded-2xl bg-[#EEE9FF]/70 px-4 py-2.5 text-[11px] font-medium text-[#5336C9]">
+        <span className="font-extrabold">Estimated Map Measurement:</span> Satellite polygon &amp;
+        panel layout are preliminary estimates. Final dimensions &amp; shading are verified during
+        the physical site survey.
       </p>
     </div>
   );

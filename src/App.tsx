@@ -35,7 +35,7 @@ function ScrollToTop() {
 
 function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#FFF9F4] text-[#17152D]">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

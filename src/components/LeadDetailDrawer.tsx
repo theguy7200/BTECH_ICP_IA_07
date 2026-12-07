@@ -20,17 +20,17 @@ import type { CrmStage, SolarLead } from '../types/solar';
 import { useToast } from './ToastContext';
 
 export const CRM_STAGES: { id: CrmStage; label: string; badge: string; headerBg: string }[] = [
-  { id: 'NEW', label: 'New', badge: 'bg-sky-100 text-sky-900', headerBg: 'bg-sky-50 border-sky-200' },
-  { id: 'CONTACTED', label: 'Contacted', badge: 'bg-amber-100 text-amber-900', headerBg: 'bg-amber-50 border-amber-200' },
+  { id: 'NEW', label: 'New', badge: 'bg-[#BFE8FF] text-[#17152D]', headerBg: 'bg-[#BFE8FF]/55 border-[#BFE8FF]' },
+  { id: 'CONTACTED', label: 'Contacted', badge: 'bg-[#FFE0D2] text-[#17152D]', headerBg: 'bg-[#FFE0D2]/75 border-[#FFB454]/40' },
   {
     id: 'SITE_VISIT_SCHEDULED',
     label: 'Site Visit Scheduled',
-    badge: 'bg-indigo-100 text-indigo-900',
-    headerBg: 'bg-indigo-50 border-indigo-200',
+    badge: 'bg-[#EEE9FF] text-[#5336C9]',
+    headerBg: 'bg-[#EEE9FF] border-[#7657F6]/25',
   },
-  { id: 'QUOTED', label: 'Quoted', badge: 'bg-purple-100 text-purple-900', headerBg: 'bg-purple-50 border-purple-200' },
-  { id: 'WON', label: 'Won', badge: 'bg-emerald-100 text-[#16A34A]', headerBg: 'bg-emerald-50 border-emerald-200' },
-  { id: 'LOST', label: 'Lost', badge: 'bg-red-100 text-red-700', headerBg: 'bg-red-50 border-red-200' },
+  { id: 'QUOTED', label: 'Quoted', badge: 'bg-[#7657F6]/15 text-[#5336C9]', headerBg: 'bg-[#F7F4FF] border-[#7657F6]/30' },
+  { id: 'WON', label: 'Won', badge: 'bg-[#32BFA0]/20 text-[#32BFA0]', headerBg: 'bg-[#32BFA0]/15 border-[#32BFA0]/35' },
+  { id: 'LOST', label: 'Lost', badge: 'bg-[#FF7D91]/20 text-[#FF7D91]', headerBg: 'bg-[#FF7D91]/15 border-[#FF7D91]/35' },
 ];
 
 const LOST_REASONS = [
@@ -76,11 +76,15 @@ export function LeadDetailDrawer({
 
   if (!lead) return null;
 
-  const estKw = lead.quote?.actualSystemKw ?? lead.quote?.recommendedKw ?? Math.max(2, Math.round(lead.monthlyBillInr / 1000));
+  const estKw =
+    lead.quote?.actualSystemKw ??
+    lead.quote?.recommendedKw ??
+    Math.max(2, Math.round(lead.monthlyBillInr / 1000));
   const estPanels = lead.quote?.panelsCount ?? Math.ceil((estKw * 1000) / 540);
   const estValue = lead.quote?.estimatedCostInr ?? Math.round(estKw * 55000);
   const estSavingsYr = lead.quote?.annualSavingsInr ?? Math.round(lead.monthlyBillInr * 10.5);
-  const estRoofSqM = lead.quote?.roofAreaSqM ?? Math.round((lead.quote?.roofAreaSqFt ?? 550) / 10.7639);
+  const estRoofSqM =
+    lead.quote?.roofAreaSqM ?? Math.round((lead.quote?.roofAreaSqFt ?? 550) / 10.7639);
 
   const handleStageChange = (nextStage: CrmStage) => {
     if (nextStage === 'LOST') {
@@ -154,27 +158,27 @@ export function LeadDetailDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex justify-end bg-[#17152D]/55 backdrop-blur-xs">
       <div className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
         {/* Drawer Header */}
-        <div className="flex items-start justify-between border-b border-slate-200 bg-[#0B3D2E] px-6 py-5 text-white">
+        <div className="flex items-start justify-between bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-6 py-5 text-white">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#F59E0B]">
+              <span className="rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-[#FFE0D2]">
                 {lead.id}
               </span>
-              <span className="text-xs text-emerald-100/80 capitalize">
+              <span className="text-xs text-[#EEE9FF]/85 capitalize">
                 {lead.propertyType} • {lead.source.replace('_', ' ')}
               </span>
             </div>
-            <h2 className="mt-1.5 text-xl font-extrabold">{lead.name}</h2>
-            <p className="mt-0.5 flex items-center gap-3 text-xs text-emerald-100/85">
+            <h2 className="mt-1.5 font-display text-xl font-extrabold">{lead.name}</h2>
+            <p className="mt-0.5 flex items-center gap-3 text-xs text-[#EEE9FF]/90">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <MapPin className="h-3.5 w-3.5 text-[#FFE0D2]" />
                 {lead.city}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Phone className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <Phone className="h-3.5 w-3.5 text-[#BFE8FF]" />
                 {lead.phone}
               </span>
             </p>
@@ -182,7 +186,7 @@ export function LeadDetailDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-emerald-100 hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
             aria-label="Close drawer"
           >
             <X className="h-5 w-5" />
@@ -191,16 +195,15 @@ export function LeadDetailDrawer({
 
         {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {/* Quick Stage & Assignee Controls */}
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#77748A]">
                 Pipeline Stage
               </label>
               <select
                 value={lead.status}
                 onChange={(e) => handleStageChange(e.target.value as CrmStage)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0F172A] outline-none focus:border-[#0B3D2E]"
+                className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3 py-2 text-xs font-bold text-[#17152D] outline-none focus:border-[#7657F6]"
               >
                 {CRM_STAGES.map((st) => (
                   <option key={st.id} value={st.id}>
@@ -211,13 +214,13 @@ export function LeadDetailDrawer({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#77748A]">
                 Assigned Salesperson
               </label>
               <select
                 value={lead.assignedTo ?? ''}
                 onChange={(e) => handleAssigneeChange(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0F172A] outline-none focus:border-[#0B3D2E]"
+                className="w-full rounded-2xl border border-[#7657F6]/15 bg-[#F7F4FF]/40 px-3 py-2 text-xs font-bold text-[#17152D] outline-none focus:border-[#7657F6]"
               >
                 <option value="">Unassigned</option>
                 {users.map((u) => (
@@ -234,7 +237,7 @@ export function LeadDetailDrawer({
             <button
               type="button"
               onClick={handleMarkWon}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+              className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#32BFA0] px-4 py-2 text-xs font-bold text-white hover:brightness-105"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               Mark as Won
@@ -242,14 +245,14 @@ export function LeadDetailDrawer({
             <button
               type="button"
               onClick={() => setLostModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+              className="btn-press inline-flex items-center gap-1.5 rounded-full border border-[#FF7D91]/40 bg-[#FFE0D2]/50 px-4 py-2 text-xs font-bold text-[#FF7D91] hover:bg-[#FF7D91] hover:text-white"
             >
               <XCircle className="h-3.5 w-3.5" />
               Mark as Lost
             </button>
             <Link
               to={`/book/${lead.id}`}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-[#0B3D2E] hover:bg-slate-50"
+              className="btn-press ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#7657F6]/20 px-4 py-2 text-xs font-bold text-[#5336C9] hover:bg-[#F7F4FF]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Survey Page
@@ -257,12 +260,12 @@ export function LeadDetailDrawer({
           </div>
 
           {lostModalOpen && (
-            <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4 space-y-3">
-              <p className="text-xs font-bold text-red-800">Select Lost Reason</p>
+            <div className="rounded-2xl border border-[#FF7D91]/40 bg-[#FFE0D2]/40 p-4 space-y-3">
+              <p className="text-xs font-bold text-[#17152D]">Select Lost Reason</p>
               <select
                 value={selectedLostReason}
                 onChange={(e) => setSelectedLostReason(e.target.value)}
-                className="w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-xs font-semibold outline-none"
+                className="w-full rounded-xl border border-[#FF7D91]/30 bg-white px-3 py-2 text-xs font-semibold outline-none"
               >
                 {LOST_REASONS.map((r) => (
                   <option key={r} value={r}>
@@ -274,14 +277,14 @@ export function LeadDetailDrawer({
                 <button
                   type="button"
                   onClick={handleConfirmLost}
-                  className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700"
+                  className="rounded-full bg-[#FF7D91] px-4 py-1.5 text-xs font-bold text-white"
                 >
                   Confirm Lost
                 </button>
                 <button
                   type="button"
                   onClick={() => setLostModalOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600"
+                  className="rounded-full border border-[#7657F6]/15 bg-white px-4 py-1.5 text-xs font-semibold text-[#77748A]"
                 >
                   Cancel
                 </button>
@@ -290,54 +293,53 @@ export function LeadDetailDrawer({
           )}
 
           {lead.status === 'LOST' && lead.lostReason && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
-              <span className="font-bold">Lost Reason:</span> {lead.lostReason}
+            <div className="rounded-2xl border border-[#FF7D91]/30 bg-[#FFE0D2]/45 px-4 py-2.5 text-xs text-[#17152D]">
+              <span className="font-bold text-[#FF7D91]">Lost Reason:</span> {lead.lostReason}
             </div>
           )}
 
-          {/* Customer & Solar Specs Grid */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="rounded-2xl border border-[#7657F6]/12 bg-[#F7F4FF] p-4 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#5336C9]">
               Customer &amp; Solar Quotation Specs
             </h3>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <p className="text-slate-400">Email</p>
-                <p className="font-bold text-[#0F172A] flex items-center gap-1 truncate">
-                  <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                <p className="text-[#77748A]">Email</p>
+                <p className="font-bold text-[#17152D] flex items-center gap-1 truncate">
+                  <Mail className="h-3.5 w-3.5 text-[#7657F6] shrink-0" />
                   {lead.email}
                 </p>
               </div>
               <div>
-                <p className="text-slate-400">Monthly Bill</p>
-                <p className="font-extrabold text-[#0B3D2E]">{formatInr(lead.monthlyBillInr)}</p>
+                <p className="text-[#77748A]">Monthly Bill</p>
+                <p className="font-extrabold text-[#5336C9]">{formatInr(lead.monthlyBillInr)}</p>
               </div>
               <div>
-                <p className="text-slate-400">Roof Area</p>
-                <p className="font-bold text-[#0F172A]">{estRoofSqM} m²</p>
+                <p className="text-[#77748A]">Roof Area</p>
+                <p className="font-bold text-[#17152D]">{estRoofSqM} m²</p>
               </div>
               <div>
-                <p className="text-slate-400">Recommended Capacity</p>
-                <p className="font-bold text-[#0F172A]">
+                <p className="text-[#77748A]">Recommended Capacity</p>
+                <p className="font-bold text-[#17152D]">
                   {estKw} kW ({estPanels} panels)
                 </p>
               </div>
               <div>
-                <p className="text-slate-400">Quotation Value</p>
-                <p className="font-extrabold text-[#0F172A]">{formatInr(estValue)}</p>
+                <p className="text-[#77748A]">Quotation Value</p>
+                <p className="font-extrabold text-[#17152D]">{formatInr(estValue)}</p>
               </div>
               <div>
-                <p className="text-slate-400">Est. Annual Savings</p>
-                <p className="font-extrabold text-[#16A34A]">{formatInr(estSavingsYr)}/yr</p>
+                <p className="text-[#77748A]">Est. Annual Savings</p>
+                <p className="font-extrabold text-[#32BFA0]">{formatInr(estSavingsYr)}/yr</p>
               </div>
             </div>
             {lead.booking && (
-              <div className="mt-2 rounded-xl bg-white border border-indigo-200 p-3 text-xs">
-                <p className="font-bold text-indigo-900 flex items-center gap-1.5">
+              <div className="mt-2 rounded-xl bg-white border border-[#7657F6]/20 p-3 text-xs">
+                <p className="font-bold text-[#5336C9] flex items-center gap-1.5">
                   <UserCheck className="h-3.5 w-3.5" />
                   Site Visit: {lead.booking.date} ({lead.booking.timeSlot})
                 </p>
-                <p className="mt-0.5 text-slate-600">
+                <p className="mt-0.5 text-[#77748A]">
                   {lead.booking.roofType} • {lead.booking.visitMode}
                 </p>
               </div>
@@ -347,29 +349,29 @@ export function LeadDetailDrawer({
           {/* Follow-up & Reminder */}
           <form
             onSubmit={handleSaveFollowUp}
-            className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3"
+            className="rounded-2xl border border-[#7657F6]/15 bg-white p-4 space-y-3"
           >
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Bell className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#5336C9] flex items-center gap-1.5">
+              <Bell className="h-3.5 w-3.5 text-[#FF7D91]" />
               Follow-Up Date &amp; Reminder
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-[11px] font-semibold text-slate-500">
+                <label className="mb-1 block text-[11px] font-semibold text-[#77748A]">
                   Next Follow-up Date
                 </label>
                 <div className="relative">
-                  <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#77748A]" />
                   <input
                     type="date"
                     value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 pl-8 pr-3 py-2 text-xs font-semibold outline-none focus:border-[#0B3D2E]"
+                    className="w-full rounded-xl border border-[#7657F6]/15 pl-8 pr-3 py-2 text-xs font-semibold outline-none focus:border-[#7657F6]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-semibold text-slate-500">
+                <label className="mb-1 block text-[11px] font-semibold text-[#77748A]">
                   Reminder Note
                 </label>
                 <input
@@ -377,13 +379,13 @@ export function LeadDetailDrawer({
                   value={reminderText}
                   onChange={(e) => setReminderText(e.target.value)}
                   placeholder="e.g. Call after 4 PM"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-[#0B3D2E]"
+                  className="w-full rounded-xl border border-[#7657F6]/15 px-3 py-2 text-xs outline-none focus:border-[#7657F6]"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-[#0B3D2E] px-4 py-2 text-xs font-bold text-white hover:bg-[#14533F]"
+              className="btn-press rounded-full bg-gradient-to-r from-[#7657F6] to-[#5336C9] px-4 py-2 text-xs font-bold text-white"
             >
               Save Follow-Up
             </button>
@@ -391,7 +393,7 @@ export function LeadDetailDrawer({
 
           {/* Notes Timeline */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#77748A]">
               Notes Timeline
             </h3>
             <form onSubmit={handleAddNote} className="flex gap-2">
@@ -400,11 +402,11 @@ export function LeadDetailDrawer({
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
                 placeholder="Log call outcome, site feedback, or quote update..."
-                className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none focus:border-[#0B3D2E]"
+                className="flex-1 rounded-full border border-[#7657F6]/15 px-4 py-2 text-xs outline-none focus:border-[#7657F6]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#F59E0B] px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-amber-400"
+                className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#17152D] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#5336C9]"
               >
                 <MessageSquarePlus className="h-3.5 w-3.5" />
                 Add
@@ -413,25 +415,27 @@ export function LeadDetailDrawer({
 
             <div className="space-y-2.5 pt-1">
               {(lead.notesTimeline ?? []).length === 0 && !lead.notes ? (
-                <p className="text-xs text-slate-400 italic">No activity notes yet.</p>
+                <p className="text-xs text-[#77748A] italic">No activity notes yet.</p>
               ) : (
                 <>
                   {(lead.notesTimeline ?? []).map((n) => (
                     <div
                       key={n.id}
-                      className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs"
+                      className="rounded-2xl border border-[#EEE9FF] bg-[#F7F4FF]/70 p-3 text-xs"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-slate-400">
-                        <span className="font-bold text-[#0B3D2E]">{n.author}</span>
+                      <div className="flex items-center justify-between text-[11px] text-[#77748A]">
+                        <span className="font-bold text-[#5336C9]">{n.author}</span>
                         <span>{new Date(n.createdAt).toLocaleString('en-IN')}</span>
                       </div>
-                      <p className="mt-1 text-slate-700">{n.text}</p>
+                      <p className="mt-1 text-[#17152D]">{n.text}</p>
                     </div>
                   ))}
                   {lead.notes && (
-                    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
-                      <span className="text-[11px] font-bold text-slate-500">Initial Inquiry Note</span>
-                      <p className="mt-1 text-slate-700">{lead.notes}</p>
+                    <div className="rounded-2xl border border-[#EEE9FF] bg-[#F7F4FF]/70 p-3 text-xs">
+                      <span className="text-[11px] font-bold text-[#77748A]">
+                        Initial Inquiry Note
+                      </span>
+                      <p className="mt-1 text-[#17152D]">{lead.notes}</p>
                     </div>
                   )}
                 </>
@@ -440,15 +444,14 @@ export function LeadDetailDrawer({
           </div>
         </div>
 
-        {/* Footer Delete */}
-        <div className="flex items-center justify-between border-t border-slate-200 px-6 py-3 bg-slate-50">
-          <span className="text-[11px] text-slate-400">
+        <div className="flex items-center justify-between border-t border-[#EEE9FF] bg-[#F7F4FF] px-6 py-3">
+          <span className="text-[11px] text-[#77748A]">
             Created {new Date(lead.createdAt).toLocaleDateString('en-IN')}
           </span>
           <button
             type="button"
             onClick={() => onDeleteLead(lead.id)}
-            className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#FF7D91] hover:underline"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Delete Lead
